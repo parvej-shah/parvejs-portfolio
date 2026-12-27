@@ -17,9 +17,9 @@ export default async function SiteFooter() {
 
   return (
     <FooterGate>
-      <footer className="site-gray border-t border-[#d2d2d7] text-[12px] leading-[1.6] text-[#6e6e73]">
+      <footer className="site-gray border-t border-[#ddd6cb] text-[12px] leading-[1.6] text-[#56656a]">
         <div className="mx-auto max-w-[1024px] px-5 pb-10 pt-8">
-          <ol className="space-y-2 border-b border-[#d2d2d7] pb-6">
+          <ol className="space-y-2 border-b border-[#ddd6cb] pb-6">
             {footnotes.map((note) => (
               <li key={note.id} id={`note-${note.id}`} className="flex gap-1.5">
                 <span className="tabular-nums">{note.id}.</span>
@@ -30,7 +30,7 @@ export default async function SiteFooter() {
 
           <div className="flex flex-col gap-6 pt-6 sm:flex-row sm:items-start sm:justify-between">
             <div className="space-y-1">
-              <p className="font-semibold text-[#1d1d1f]">{person.name}</p>
+              <p className="font-semibold text-[#12242a]">{person.name}</p>
               <p>{person.role} · {person.location}</p>
               <a href={`mailto:${person.email}`} className="hover:underline">
                 {person.email}

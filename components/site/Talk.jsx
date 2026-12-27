@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 import { person, talk } from "@/lib/site/content";
 
 const field =
-  "w-full rounded-xl border border-[#d2d2d7] bg-[#ffffff] px-4 py-3 text-[17px] text-[#1d1d1f] placeholder:text-[#86868b] outline-none transition-colors focus:border-[var(--site-accent)] focus:ring-4 focus:ring-[var(--site-accent)]/15 disabled:opacity-60";
+  "w-full rounded-[10px] border border-[#ddd6cb] bg-[#ffffff] px-4 py-3 text-[17px] text-[#12242a] placeholder:text-[#9fb1b4] outline-none transition-colors focus:border-[var(--site-accent)] focus:ring-4 focus:ring-[var(--site-accent)]/15 disabled:opacity-60";
 
 export default function Talk() {
   const calLink = process.env.NEXT_PUBLIC_CAL_LINK || "parvejshah/15min";
@@ -18,11 +18,12 @@ export default function Talk() {
 
   return (
     <section className="site-gray" id="talk">
-      <div className="mx-auto max-w-[1024px] px-5 py-24 sm:py-32">
-        <Reveal className="text-center">
-          <h2 className="site-display text-[48px] sm:text-[72px]">{talk.heading}</h2>
-          <p className="site-sub mx-auto mt-4 max-w-[560px] text-[21px] sm:text-[24px]">{talk.sub}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[17px]">
+      <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
+        <Reveal className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+          <h2 className="site-display text-[56px] sm:text-[88px]">{talk.heading}</h2>
+          <div>
+          <p className="site-sub max-w-[480px] text-[19px] sm:text-[21px]">{talk.sub}</p>
+          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[16px]">
             <a href={`mailto:${person.email}`} className="site-link">
               Email me
             </a>
@@ -30,13 +31,14 @@ export default function Talk() {
               Open the calendar in Cal.com
             </a>
           </div>
+          </div>
         </Reveal>
 
         <div className="mt-14 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
           <Reveal className="site-tile overflow-hidden">
             <div className="px-8 pt-8">
-              <h3 className="text-[24px] font-semibold tracking-tight text-[#1d1d1f]">Book a 15-minute call</h3>
-              <p className="mt-1 text-[15px] text-[#6e6e73]">Pick a time that suits you. You'll get a meeting link by email.</p>
+              <h3 className="site-display text-[30px]">Book a 15-minute call</h3>
+              <p className="mt-1 text-[15px] text-[#56656a]">Pick a time that suits you. You'll get a meeting link by email.</p>
             </div>
             <iframe
               src={calEmbedUrl}
@@ -130,16 +132,16 @@ function MessageForm() {
   return (
     <form onSubmit={onSubmit} className="flex h-full flex-col gap-4" noValidate>
       <div>
-        <h3 className="text-[24px] font-semibold tracking-tight text-[#1d1d1f]">Send a message</h3>
-        <p className="mt-1 text-[15px] text-[#6e6e73]">A sentence or two is enough to start.</p>
+        <h3 className="site-display text-[30px]">Send a message</h3>
+        <p className="mt-1 text-[15px] text-[#56656a]">A sentence or two is enough to start.</p>
       </div>
 
       <label className="block">
-        <span className="mb-1.5 block text-[13px] font-medium text-[#6e6e73]">Name</span>
+        <span className="mb-1.5 block text-[13px] font-medium text-[#56656a]">Name</span>
         <input name="name" autoComplete="name" value={form.name} onChange={onChange} disabled={loading} className={field} />
       </label>
       <label className="block">
-        <span className="mb-1.5 block text-[13px] font-medium text-[#6e6e73]">Email</span>
+        <span className="mb-1.5 block text-[13px] font-medium text-[#56656a]">Email</span>
         <input
           name="email"
           type="email"
@@ -151,7 +153,7 @@ function MessageForm() {
         />
       </label>
       <label className="block flex-1">
-        <span className="mb-1.5 block text-[13px] font-medium text-[#6e6e73]">Message</span>
+        <span className="mb-1.5 block text-[13px] font-medium text-[#56656a]">Message</span>
         <textarea
           name="message"
           rows={5}

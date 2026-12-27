@@ -6,11 +6,13 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import SiteNav from "../components/site/SiteNav";
 import SiteFooter from "../components/site/SiteFooter";
 import RevealProvider from "../components/RevealProvider";
-import { Inter } from "next/font/google";
+import { Inter, Instrument_Serif, Tiro_Bangla } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { getSection } from "@/lib/data/public";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" });
+const bangla = Tiro_Bangla({ subsets: ["bengali"], weight: "400", variable: "--font-bangla", preload: false });
 
 const defaultSeo = {
   title: "Parvej Shah, Founder of Minions.AI",
@@ -208,7 +210,7 @@ export default async function RootLayout({ children }) {
       data-theme="light"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={cn("font-sans", inter.variable)}
+      className={cn("font-sans", inter.variable, serif.variable, bangla.variable)}
     >
       <head>
         <script

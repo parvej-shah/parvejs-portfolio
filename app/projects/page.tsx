@@ -47,11 +47,11 @@ export default async function ProjectsPage() {
   return (
     <main>
       <section className="site-white">
-        <div className="mx-auto max-w-[1024px] px-5 pb-16 pt-20 text-center sm:pb-20 sm:pt-28">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 pb-16 pt-20 sm:pb-20 sm:pt-28">
           <Reveal>
             <p className="site-eyebrow">Work</p>
             <h1 className="site-display mt-4 text-[44px] sm:text-[64px]">Built for real businesses.</h1>
-            <p className="site-sub mx-auto mt-5 max-w-[640px] text-[19px] sm:text-[21px]">
+            <p className="site-sub mt-5 max-w-[640px] text-[19px] sm:text-[21px]">
               I build Bangla voice agents and the systems behind them, from phone calls to CRM updates. Here is the work,
               with what each project actually changed.
             </p>
@@ -60,9 +60,9 @@ export default async function ProjectsPage() {
       </section>
 
       <section className="site-gray">
-        <div className="mx-auto grid max-w-[1024px] gap-4 px-5 py-20 sm:grid-cols-2 sm:py-24">
+        <div className="mx-auto grid max-w-[1180px] gap-5 px-5 sm:px-8 py-20 sm:grid-cols-2 sm:py-24">
           {projects.length === 0 ? (
-            <p className="text-center text-[17px] text-[#6e6e73] sm:col-span-2">No published projects yet.</p>
+            <p className="text-center text-[17px] text-[#56656a] sm:col-span-2">No published projects yet.</p>
           ) : null}
           {projects.map((project, index) => {
             const image = project.gallery[0] ?? null;
@@ -76,14 +76,14 @@ export default async function ProjectsPage() {
               >
                 <Link href={`/projects/${project.slug}`} className="flex flex-1 flex-col">
                   <div className="p-8 pb-6">
-                    <p className="text-[13px] text-[#6e6e73]">{project.client || "Independent product"}</p>
-                    <h2 className="mt-1 text-[28px] font-semibold leading-tight tracking-tight text-[#1d1d1f]">
+                    <p className="text-[13px] text-[#56656a]">{project.client || "Independent product"}</p>
+                    <h2 className="mt-1 site-display text-[32px]">
                       {project.title}
                     </h2>
-                    {line ? <p className="mt-3 text-[17px] leading-snug text-[#6e6e73]">{line}</p> : null}
+                    {line ? <p className="mt-3 text-[17px] leading-snug text-[#56656a]">{line}</p> : null}
                     <span className="site-link mt-4 text-[17px]">Read case study</span>
                   </div>
-                  <div className="relative mt-auto aspect-[16/10] overflow-hidden bg-[#f5f5f7]">
+                  <div className="relative mt-auto aspect-[16/10] overflow-hidden bg-[#f3efe8]">
                     {image ? (
                       <Image
                         src={image.url}
@@ -106,7 +106,7 @@ export default async function ProjectsPage() {
         <div className="mx-auto max-w-[720px] px-5 py-24 text-center">
           <Reveal>
             <h2 className="site-display text-[36px] sm:text-[48px]">Have calls your team can't keep up with?</h2>
-            <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[17px]">
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[17px]">
               <Link href="/#talk" className="site-btn">Book a call</Link>
               <a href="https://www.getminions.ai" target="_blank" rel="noopener noreferrer" className="site-link">
                 Visit getminions.ai

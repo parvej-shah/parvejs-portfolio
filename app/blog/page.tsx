@@ -45,18 +45,18 @@ export default async function BlogPage() {
 
       <section className="site-white pb-28">
         <div className="mx-auto max-w-[760px] px-5">
-          {posts.length === 0 ? <p className="text-[17px] text-[#6e6e73]">No published posts yet.</p> : null}
-          <ul className="divide-y divide-[#d2d2d7] border-y border-[#d2d2d7]">
+          {posts.length === 0 ? <p className="text-[17px] text-[#56656a]">No published posts yet.</p> : null}
+          <ul className="divide-y divide-[#ddd6cb] border-y border-[#ddd6cb]">
             {posts.map((post, index) => (
               <Reveal as="li" key={post.id} delay={Math.min(index, 4) * 40}>
                 <Link href={`/blog/${post.slug}`} className="group block py-8">
-                  <p className="text-[14px] text-[#6e6e73]">
+                  <p className="text-[14px] text-[#56656a]">
                     {formatDate(post.publishedAt)} · {getReadingStats(post.content).text}
                   </p>
-                  <h2 className="mt-2 text-[24px] font-semibold leading-snug tracking-tight text-[#1d1d1f] group-hover:text-[var(--site-accent)] sm:text-[28px]">
+                  <h2 className="mt-2 site-display text-[32px] group-hover:text-[var(--site-accent)] sm:text-[28px]">
                     {post.title}
                   </h2>
-                  <MarkdownExcerpt className="mt-2 text-[17px] leading-relaxed text-[#6e6e73]">{post.excerpt}</MarkdownExcerpt>
+                  <MarkdownExcerpt className="mt-2 text-[17px] leading-relaxed text-[#56656a]">{post.excerpt}</MarkdownExcerpt>
                 </Link>
               </Reveal>
             ))}

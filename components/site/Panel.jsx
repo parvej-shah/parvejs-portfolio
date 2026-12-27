@@ -17,7 +17,7 @@ export function Note({ id, dark = false }) {
   if (!id) return null;
   return (
     <sup className="ml-0.5 text-[0.45em] font-normal align-super">
-      <a href={`#note-${id}`} className={`no-underline ${dark ? "text-[#86868b] hover:text-[#f5f5f7]" : "text-[#6e6e73] hover:text-[#1d1d1f]"}`} aria-label={`Footnote ${id}`}>
+      <a href={`#note-${id}`} className={`no-underline ${dark ? "text-[#9fb1b4] hover:text-[#f3efe8]" : "text-[#56656a] hover:text-[#12242a]"}`} aria-label={`Footnote ${id}`}>
         {id}
       </a>
     </sup>

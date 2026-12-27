@@ -339,14 +339,14 @@ export default async function BlogDetailPage({ params }: PageProps) {
       <section className="site-white">
         <div className="mx-auto max-w-[760px] px-5 pb-12 pt-16 sm:pt-24">
           <Reveal>
-            <Link href="/blog" className="site-eyebrow hover:text-[#1d1d1f]">
+            <Link href="/blog" className="site-eyebrow hover:text-[#12242a]">
               Writing
             </Link>
             <h1 className="site-display mt-4 text-[38px] sm:text-[56px]">{post.title}</h1>
             <MarkdownExcerpt className="site-sub mt-5 text-[19px] leading-relaxed sm:text-[21px]">
               {post.excerpt}
             </MarkdownExcerpt>
-            <p className="mt-6 text-[15px] text-[#6e6e73]">
+            <p className="mt-6 text-[15px] text-[#56656a]">
               Parvej Shah · {formatDate(post.publishedAt)}
               {post.updatedAt && post.updatedAt.getTime() > (post.publishedAt?.getTime() || 0) + 86400000
                 ? ` · Updated ${formatDate(post.updatedAt)}`
@@ -359,8 +359,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
       {post.coverImage ? (
         <section className="site-white pb-12">
-          <div className="mx-auto max-w-[1024px] px-5">
-            <Reveal className="relative aspect-[16/9] overflow-hidden rounded-[28px] bg-[#f5f5f7]">
+          <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+            <Reveal className="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-[#f3efe8]">
               <Image
                 src={post.coverImage.url}
                 alt={post.coverImage.alt || post.title}
@@ -396,9 +396,9 @@ export default async function BlogDetailPage({ params }: PageProps) {
             </ReactMarkdown>
           </div>
 
-          <Reveal className="mt-16 border-t border-[#d2d2d7] pt-10">
-            <p className="text-[21px] font-semibold tracking-tight text-[#1d1d1f]">Thanks for reading.</p>
-            <p className="mt-1 text-[17px] text-[#6e6e73]">If your team spends its day on repetitive calls, I'd like to hear about it.</p>
+          <Reveal className="mt-16 border-t border-[#ddd6cb] pt-10">
+            <p className="site-display text-[30px]">Thanks for reading.</p>
+            <p className="mt-1 text-[17px] text-[#56656a]">If your team spends its day on repetitive calls, I'd like to hear about it.</p>
             <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-[17px]">
               <Link href="/#talk" className="site-link">Book a call</Link>
               <Link href="/blog" className="site-link">More writing</Link>

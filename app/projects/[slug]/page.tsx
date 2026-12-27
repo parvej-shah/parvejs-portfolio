@@ -293,14 +293,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       />
 
       <section className="site-white">
-        <div className="mx-auto max-w-[1024px] px-5 pb-16 pt-16 text-center sm:pb-20 sm:pt-24">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 pb-16 pt-16 sm:pb-20 sm:pt-24">
           <Reveal>
-            <Link href="/projects" className="site-eyebrow hover:text-[#1d1d1f]">
+            <Link href="/projects" className="site-eyebrow hover:text-[#12242a]">
               Work
             </Link>
-            <h1 className="site-display mx-auto mt-4 max-w-[860px] text-[44px] sm:text-[64px]">{project.title}</h1>
-            <p className="site-sub mx-auto mt-5 max-w-[680px] text-[19px] sm:text-[24px]">{intro}</p>
-            <div className="mt-7 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[17px]">
+            <h1 className="site-display mt-4 max-w-[860px] text-[44px] sm:text-[64px]">{project.title}</h1>
+            <p className="site-sub mt-5 max-w-[680px] text-[19px] sm:text-[24px]">{intro}</p>
+            <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3 text-[17px]">
               {project.liveUrl ? (
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="site-link">
                   Visit the live site
@@ -323,7 +323,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <p className="site-eyebrow">Outcome</p>
               <p className="site-display mt-4 text-[32px] sm:text-[44px]">{project.outcome}</p>
               {project.outcomeContext ? (
-                <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-relaxed text-[#6e6e73]">
+                <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-relaxed text-[#56656a]">
                   {project.outcomeContext}
                 </p>
               ) : null}
@@ -341,11 +341,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <section className="site-gray">
         <div className="mx-auto max-w-[720px] px-5 py-20 sm:py-28">
           <Reveal>
-            <dl className="grid gap-6 border-b border-[#d2d2d7] pb-10 sm:grid-cols-3">
+            <dl className="grid gap-6 border-b border-[#ddd6cb] pb-10 sm:grid-cols-3">
               {meta.map((item) => (
                 <div key={item.label}>
-                  <dt className="text-[13px] text-[#6e6e73]">{item.label}</dt>
-                  <dd className="mt-1 text-[17px] font-medium leading-snug text-[#1d1d1f]">{item.value}</dd>
+                  <dt className="text-[13px] text-[#56656a]">{item.label}</dt>
+                  <dd className="mt-1 text-[17px] font-medium leading-snug text-[#12242a]">{item.value}</dd>
                 </div>
               ))}
             </dl>
@@ -356,7 +356,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             if (!value) return null;
             return (
               <Reveal key={section.key} className="mt-14">
-                <h2 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f] sm:text-[32px]">{section.label}</h2>
+                <h2 className="site-display text-[32px] sm:text-[32px]">{section.label}</h2>
                 <div className="prose-portfolio mt-5">
                   <ReactMarkdown
                     remarkPlugins={markdownRemarkPlugins}
@@ -380,10 +380,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
           {project.keyFeatures.length > 0 ? (
             <Reveal className="mt-14">
-              <h2 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f] sm:text-[32px]">Key features</h2>
+              <h2 className="site-display text-[32px] sm:text-[32px]">Key features</h2>
               <ul className="mt-5 space-y-4">
                 {project.keyFeatures.map((item) => (
-                  <li key={item} className="border-l-2 border-[var(--site-accent)] pl-4 text-[17px] leading-relaxed text-[#3a3a3c]">
+                  <li key={item} className="border-l-2 border-[var(--site-accent)] pl-4 text-[17px] leading-relaxed text-[#2f3d41]">
                     {item}
                   </li>
                 ))}
@@ -393,10 +393,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
           {project.techStack.length > 0 ? (
             <Reveal className="mt-14">
-              <h2 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f] sm:text-[32px]">Built with</h2>
+              <h2 className="site-display text-[32px] sm:text-[32px]">Built with</h2>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {project.techStack.map((item) => (
-                  <li key={item} className="rounded-full bg-[#ffffff] px-3.5 py-1.5 text-[14px] text-[#1d1d1f]">
+                  <li key={item} className="rounded-full bg-[#ffffff] px-3.5 py-1.5 text-[14px] text-[#12242a]">
                     {item}
                   </li>
                 ))}
@@ -410,7 +410,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <div className="mx-auto max-w-[720px] px-5 py-24 text-center">
           <Reveal>
             <h2 className="site-display text-[36px] sm:text-[48px]">Want something like this?</h2>
-            <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[17px]">
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[17px]">
               <Link href="/#talk" className="site-btn">Book a call</Link>
               <Link href="/projects" className="site-link">See all work</Link>
             </div>
