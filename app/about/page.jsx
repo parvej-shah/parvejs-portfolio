@@ -79,9 +79,14 @@ export default async function AboutPage() {
             <p className="site-eyebrow">How we work</p>
             <h2 className="site-display mt-3 text-[40px] sm:text-[56px]">Five values.</h2>
           </Reveal>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Five cards: three across, then two wider ones, so no row has a gap. */}
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
             {values.map((value, i) => (
-              <Reveal key={value.name} delay={i * 50} className="site-tile p-8">
+              <Reveal
+                key={value.name}
+                delay={i * 50}
+                className={`site-tile p-8 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "sm:col-span-2 lg:col-span-3" : ""}`}
+              >
                 <h3 className="site-display text-[32px]">{value.name}</h3>
                 <p className="mt-2 text-[17px] leading-relaxed text-[#56656a]">{value.text}</p>
                 {value.example ? (
