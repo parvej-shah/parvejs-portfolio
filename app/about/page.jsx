@@ -87,28 +87,23 @@ export default async function AboutPage() {
               </span>
             </h2>
           </Reveal>
-          {/* Five cards: three across, then two wider ones, so no row has a gap. */}
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {/* A plain list: the name, then what it means. No cards or extra lines. */}
+          <ul className="mt-14 border-b border-[#ddd6cb]">
             {values.map((value, i) => (
               <Reveal
+                as="li"
                 key={value.name}
                 delay={i * 50}
-                className={`site-tile p-8 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "sm:col-span-2 lg:col-span-3" : ""}`}
+                className="grid gap-2 border-t border-[#ddd6cb] py-7 sm:grid-cols-[280px_1fr] sm:items-baseline sm:gap-10 sm:py-9"
               >
-                <h3 className="site-display text-[32px]">
+                <h3 className="site-display text-[32px] sm:text-[40px]">
                   <span className="text-[var(--site-accent)]">{value.name.slice(0, value.initial.length)}</span>
                   {value.name.slice(value.initial.length)}
                 </h3>
-                <p className="mt-2 text-[17px] leading-relaxed text-[#56656a]">{value.text}</p>
-                {value.example ? (
-                  <p className="mt-5 border-t border-[#ddd6cb] pt-4 text-[15px] leading-relaxed text-[#12242a]">
-                    <span className="font-semibold text-[var(--site-accent)]">In practice: </span>
-                    {value.example}
-                  </p>
-                ) : null}
+                <p className="text-[18px] leading-relaxed text-[#56656a] sm:text-[20px]">{value.text}</p>
               </Reveal>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
