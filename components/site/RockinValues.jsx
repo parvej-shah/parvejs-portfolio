@@ -25,7 +25,7 @@ export function RockinLetters({ values }) {
               {value.initial.toUpperCase()}
             </span>
             <div className="lg:mt-8">
-              <ValueArt name={value.name} className="h-10 w-10 text-[var(--site-accent)] lg:h-12 lg:w-12" />
+              <ValueArt name={value.name} className="h-12 w-12 text-[var(--site-accent)] lg:h-16 lg:w-16" />
               <h3 className="site-display mt-4 text-[26px] sm:text-[28px]">{value.name}</h3>
               <p className="mt-2 text-[16px] leading-relaxed text-[#56656a] lg:max-w-[200px]">{value.text}</p>
             </div>
