@@ -1,6 +1,6 @@
 import { getPublishedProjects, getPublishedPosts, getSection } from "@/lib/data/public";
 import { caseStudies, caseStudyDefinitions } from "@/lib/site/caseStudies";
-import { faq, person } from "@/lib/site/content";
+import { faq, goal, person, values } from "@/lib/site/content";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-static";
@@ -30,6 +30,11 @@ export async function GET() {
 - LinkedIn: https://www.linkedin.com/in/parvej-shah
 - GitHub: https://github.com/parvej-shah
 - Email: ${person.email}
+
+${goal}
+
+## Values
+${values.map((v) => `- ${v.name}: ${v.text}${v.example ? ` In practice: ${v.example}` : ""}`).join("\n")}
 
 ## Minions.AI case studies
 

@@ -84,6 +84,12 @@ export default async function AboutPage() {
               <Reveal key={value.name} delay={i * 50} className="site-tile p-8">
                 <h3 className="site-display text-[32px]">{value.name}</h3>
                 <p className="mt-2 text-[17px] leading-relaxed text-[#56656a]">{value.text}</p>
+                {value.example ? (
+                  <p className="mt-5 border-t border-[#ddd6cb] pt-4 text-[15px] leading-relaxed text-[#12242a]">
+                    <span className="font-semibold text-[var(--site-accent)]">In practice: </span>
+                    {value.example}
+                  </p>
+                ) : null}
               </Reveal>
             ))}
           </div>

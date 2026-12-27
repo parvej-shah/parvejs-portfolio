@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Note, Reveal } from "./Panel";
-import { aboutShort, hero, minions, proof, workPanels } from "@/lib/site/content";
+import { aboutShort, goal, hero, minions, proof, workPanels } from "@/lib/site/content";
 import portrait from "@/assets/images/banner-cutout.webp";
 
 // "AI should give businesses more time to be human." with the last word set
@@ -165,6 +165,23 @@ export function AboutShort() {
           <Link href="/about" className="site-link mt-6 text-[16px]">
             Read the full story
           </Link>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+// One closing line before the booking section. 2036 follows "over the next
+// decade" in the published LinkedIn About; it is a goal, not a result.
+export function Goal() {
+  return (
+    <section className="site-white" id="goal">
+      <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 sm:py-28">
+        <Reveal>
+          <p className="site-display max-w-[900px] text-[36px] sm:text-[56px]">
+            {goal.replace(/more time by 2036\.$/, "")}
+            <em>more time</em> by 2036.
+          </p>
         </Reveal>
       </div>
     </section>
