@@ -23,7 +23,7 @@ export default async function SiteFooter() {
       <footer className="flex min-h-[max(38rem,min(36vw+17rem,100svh-4rem))] flex-col bg-[#fbfaf7]">
         {/* The hills sit in this part, above the bar, so a taller bar on a
             phone never hides them. */}
-        <div className="relative isolate flex min-h-[32rem] flex-1 flex-col overflow-hidden sm:min-h-[30rem]">
+        <div className="relative isolate flex min-h-[32rem] flex-1 flex-col overflow-hidden sm:min-h-[max(30rem,calc(45.8vw+9rem))]">
         <FooterHills />
         <div className="mx-auto w-full max-w-[1180px] px-5 pt-16 text-center sm:px-8 sm:pt-20">
           <p className="site-display text-[44px] sm:text-[64px]">
