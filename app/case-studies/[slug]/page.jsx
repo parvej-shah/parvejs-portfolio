@@ -93,7 +93,7 @@ export default async function CaseStudyPage({ params }) {
           </Reveal>
           {Art ? (
             <Reveal delay={80}>
-              <Art className="mt-16 block h-auto w-full sm:mt-20" />
+              <Art className="mt-14 block h-[170px] w-full sm:mt-20 sm:h-[200px] lg:h-[240px]" />
             </Reveal>
           ) : null}
         </div>

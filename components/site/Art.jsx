@@ -45,7 +45,7 @@ export function NarrowingLines({ className = "" }) {
     return "M" + pts.join(" L");
   };
   return (
-    <svg viewBox={`0 0 1000 ${H}`} className={className} aria-hidden="true" focusable="false">
+    <svg viewBox={`0 0 1000 ${H}`} className={className} aria-hidden="true" focusable="false" preserveAspectRatio="none">
       {Array.from({ length: total }, (_, i) => {
         const y0 = 8 + ((H - 16) * i) / (total - 1);
         const stage = qualified.has(i) ? 2 : talked.has(i) ? 1 : 0;
@@ -58,6 +58,7 @@ export function NarrowingLines({ className = "" }) {
             stroke={keep ? "#0e5c63" : "#b9c6c8"}
             strokeWidth={keep ? 1.8 : 1.2}
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
           />
         );
       })}
