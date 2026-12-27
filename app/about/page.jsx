@@ -68,7 +68,8 @@ export default async function AboutPage() {
           <Reveal>
             <p className="site-eyebrow">Why Minions.AI exists</p>
             <h2 className="site-display mt-4 max-w-[820px] text-[36px] sm:text-[56px]">{purpose.statement}</h2>
-            <p className="site-sub mt-6 max-w-[560px] text-[19px] sm:text-[21px]">{purpose.ambition}</p>
+            <p className="site-sub mt-6 max-w-[560px] text-[19px] sm:text-[21px]">{purpose.why}</p>
+            <p className="mt-4 max-w-[560px] text-[17px] text-[#12242a]">{purpose.ambition}</p>
           </Reveal>
         </div>
       </section>
@@ -76,8 +77,15 @@ export default async function AboutPage() {
       <section className="site-gray">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 py-24 sm:py-32">
           <Reveal>
-            <p className="site-eyebrow">How we work</p>
-            <h2 className="site-display mt-3 text-[40px] sm:text-[56px]">Five values.</h2>
+            <p className="site-eyebrow">Our values</p>
+            <h2
+              className="site-display mt-3 text-[56px] tracking-[0.06em] sm:text-[88px]"
+              aria-label="ROCKIN: Respect, Ownership, Client centricity, Kaizen, Integrity"
+            >
+              <span aria-hidden="true">
+                ROCK<span className="text-[var(--site-accent)]">IN</span>
+              </span>
+            </h2>
           </Reveal>
           {/* Five cards: three across, then two wider ones, so no row has a gap. */}
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
@@ -87,7 +95,10 @@ export default async function AboutPage() {
                 delay={i * 50}
                 className={`site-tile p-8 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "sm:col-span-2 lg:col-span-3" : ""}`}
               >
-                <h3 className="site-display text-[32px]">{value.name}</h3>
+                <h3 className="site-display text-[32px]">
+                  <span className="text-[var(--site-accent)]">{value.name.slice(0, value.initial.length)}</span>
+                  {value.name.slice(value.initial.length)}
+                </h3>
                 <p className="mt-2 text-[17px] leading-relaxed text-[#56656a]">{value.text}</p>
                 {value.example ? (
                   <p className="mt-5 border-t border-[#ddd6cb] pt-4 text-[15px] leading-relaxed text-[#12242a]">

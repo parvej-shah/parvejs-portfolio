@@ -33,7 +33,7 @@ export async function GET() {
 
 ${goal}
 
-## Values
+## Values (ROCKIN)
 ${values.map((v) => `- ${v.name}: ${v.text}${v.example ? ` In practice: ${v.example}` : ""}`).join("\n")}
 
 ## Minions.AI case studies
