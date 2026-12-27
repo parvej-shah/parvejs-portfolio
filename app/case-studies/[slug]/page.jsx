@@ -2,6 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import CaseStudyLabel from "@/components/site/CaseStudyLabel";
+import { NarrowingLines } from "@/components/site/Art";
+
+// One simple picture per case study, added as Parvej approves the style.
+const caseArt = { "feed-dealer-lead-qualification": NarrowingLines };
 import { caseStudies, caseStudyDefinitions, getCaseStudy } from "@/lib/site/caseStudies";
 
 const siteUrl = "https://parvejshah.com";
@@ -31,6 +35,7 @@ export default async function CaseStudyPage({ params }) {
   if (!c) notFound();
 
   const sameClient = c.sameClientAs ? getCaseStudy(c.sameClientAs) : null;
+  const Art = caseArt[c.slug];
   const index = caseStudies.findIndex((x) => x.slug === c.slug);
   const next = caseStudies[(index + 1) % caseStudies.length];
 
@@ -86,6 +91,11 @@ export default async function CaseStudyPage({ params }) {
               </p>
             ) : null}
           </Reveal>
+          {Art ? (
+            <Reveal delay={80}>
+              <Art className="mt-16 block h-auto w-full sm:mt-20" />
+            </Reveal>
+          ) : null}
         </div>
       </section>
 

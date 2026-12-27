@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "./Panel";
+import { CallWave } from "./Art";
 import { aboutShort, goal, hero, minions, proof, workPanels } from "@/lib/site/content";
 import portrait from "@/assets/images/banner-cutout.webp";
 
@@ -78,7 +79,9 @@ export function MinionsBand() {
           </Reveal>
         </div>
 
-        <Reveal className="site-rule mt-24 flex flex-wrap items-end justify-between gap-8 pt-10 sm:mt-28">
+        <CallWave className="mt-20 block h-[56px] w-full sm:mt-24 sm:h-[90px]" />
+
+        <Reveal className="mt-6 flex flex-wrap items-end justify-between gap-8 sm:mt-8">
           <p>
             <span className="site-num block text-[56px] sm:text-[80px]">
               {lead.value}
