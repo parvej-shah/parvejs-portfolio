@@ -17,7 +17,7 @@ export default async function SiteFooter() {
 
   return (
     <FooterGate>
-      <footer className="site-gray text-[12px] leading-[1.6] text-[#6e6e73]">
+      <footer className="site-gray border-t border-[#d2d2d7] text-[12px] leading-[1.6] text-[#6e6e73]">
         <div className="mx-auto max-w-[1024px] px-5 pb-10 pt-8">
           <ol className="space-y-2 border-b border-[#d2d2d7] pb-6">
             {footnotes.map((note) => (

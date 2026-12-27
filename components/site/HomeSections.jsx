@@ -1,176 +1,138 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Panel, Note, Reveal } from "./Panel";
-import CallCard from "./CallCard";
-import { aboutShort, hero, minions, problem, proof, workPanels } from "@/lib/site/content";
+import { aboutShort, hero, minions, proof, workPanels } from "@/lib/site/content";
 import portrait from "@/assets/images/banner-cutout.webp";
 
 export function Hero() {
   return (
     <section className="site-white overflow-hidden">
-      <div className="mx-auto max-w-[1024px] px-5 pb-20 pt-20 text-center sm:pb-28 sm:pt-28">
-        <p className="site-eyebrow hero-rise">Parvej Shah · Founder, Minions.AI</p>
-        <h1 className="site-display hero-rise-lcp mx-auto mt-4 max-w-[880px] text-[44px] sm:text-[64px] lg:text-[80px]">
-          {hero.headline}
-        </h1>
+      <div className="mx-auto max-w-[1024px] px-5 pt-14 text-center sm:pt-20">
+        <h1 className="site-display hero-rise-lcp text-[56px] sm:text-[88px]">Parvej Shah</h1>
         <p
-          className="site-sub hero-rise mx-auto mt-6 max-w-[640px] text-[19px] sm:text-[24px]"
-          style={{ "--rise-delay": "80ms" }}
+          className="hero-rise mx-auto mt-3 max-w-[720px] text-[24px] font-normal leading-tight tracking-[-0.02em] text-[#1d1d1f] sm:text-[32px]"
+          style={{ "--rise-delay": "60ms" }}
         >
-          {hero.sub}
+          {hero.headline}
+        </p>
+        <p className="hero-rise mt-3 text-[17px] text-[#6e6e73] sm:text-[19px]" style={{ "--rise-delay": "100ms" }}>
+          Founder, Minions.AI
         </p>
         <div
-          className="hero-rise mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-[17px] sm:text-[19px]"
+          className="hero-rise mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-3"
           style={{ "--rise-delay": "140ms" }}
         >
           <Link href="/#talk" className="site-btn">
             Book a call
           </Link>
-          <Link href="/#work" className="site-link">
+          <Link href="/#work" className="site-btn-ghost">
             See the work
           </Link>
         </div>
-        <div className="hero-rise mt-16 sm:mt-20" style={{ "--rise-delay": "220ms" }}>
-          <CallCard />
+      </div>
+      <div className="hero-rise mx-auto mt-10 w-[300px] sm:mt-14 sm:w-[440px]" style={{ "--rise-delay": "200ms" }}>
+        <Image src={portrait} alt="Parvej Shah" priority sizes="(max-width: 640px) 300px, 440px" className="block h-auto w-full" />
+      </div>
+    </section>
+  );
+}
+
+export function MinionsBand() {
+  return (
+    <section className="site-black" id="minions">
+      <div className="mx-auto max-w-[1024px] px-5 py-24 text-center sm:py-32">
+        <Reveal>
+          <p className="text-[21px] font-semibold tracking-tight text-[#f5f5f7] sm:text-[24px]">
+            Minions<span className="text-[#86868b]">.AI</span>
+          </p>
+          <p className="site-display mt-6 text-[52px] !leading-[1.15] sm:text-[96px]" lang="bn">
+            {minions.bigLine}
+          </p>
+          <p className="mx-auto mt-6 max-w-[640px] text-[19px] leading-snug text-[#a1a1a6] sm:text-[21px]">{minions.tagline}</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[17px] sm:text-[19px]">
+            <a href={minions.priyaUrl} target="_blank" rel="noopener noreferrer" className="site-link">
+              Talk to Priya
+            </a>
+            <a href={minions.priyaUrl} target="_blank" rel="noopener noreferrer" className="site-link">
+              Listen to a real call
+            </a>
+          </div>
+        </Reveal>
+
+        <div className="mt-24 border-t border-[#333336] pt-16 sm:mt-32">
+          <Reveal>
+            <p className="text-[17px] text-[#a1a1a6]">
+              {proof.lead}
+              <Note id={proof.leadNote} dark />
+            </p>
+          </Reveal>
+          <div className="mt-10 grid gap-y-12 sm:grid-cols-2 lg:grid-cols-4 sm:gap-x-6">
+            {proof.tiles.map((tile, i) => (
+              <Reveal key={tile.label} delay={i * 60}>
+                <p className="site-num text-[44px] !text-[#f5f5f7] sm:text-[48px]">
+                  {tile.value}
+                  <Note id={tile.note} dark />
+                </p>
+                <p className="mx-auto mt-3 max-w-[200px] text-[15px] leading-snug text-[#a1a1a6]">{tile.label}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-export function Problem() {
-  return (
-    <Panel tone="gray" width="narrow" inner="text-center">
-      <Reveal>
-        <p className="site-display text-[32px] sm:text-[48px]">{problem.line}</p>
-      </Reveal>
-    </Panel>
-  );
-}
-
-export function MinionsPanel() {
-  return (
-    <Panel tone="white" inner="text-center">
-      <Reveal>
-        <p className="text-[28px] font-extrabold tracking-tight text-[#1d1d1f] sm:text-[34px]">
-          Minions<span className="text-[var(--site-accent)]">.AI</span>
-        </p>
-        <h2 className="site-display mx-auto mt-4 max-w-[760px] text-[36px] sm:text-[56px]">{minions.tagline}</h2>
-        <p className="site-sub mx-auto mt-5 max-w-[620px] text-[19px] sm:text-[21px]">{minions.detail}</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[17px] sm:text-[19px]">
-          <a href={minions.url} target="_blank" rel="noopener noreferrer" className="site-link">
-            Visit getminions.ai
-          </a>
-          <Link href="/projects/minions-ai" className="site-link">
-            Read the case study
-          </Link>
-        </div>
-      </Reveal>
-    </Panel>
-  );
-}
-
-export function Proof() {
-  return (
-    <Panel tone="gray" id="proof">
-      <Reveal className="text-center">
-        <p className="site-eyebrow">Minions.AI in production</p>
-        <h2 className="site-display mx-auto mt-3 max-w-[720px] text-[36px] sm:text-[56px]">
-          {proof.lead}
-          <Note id={proof.leadNote} />
-        </h2>
-      </Reveal>
-      <div className="mt-14 grid gap-4 sm:grid-cols-2">
-        {proof.tiles.map((tile, i) => (
-          <Reveal key={tile.label} delay={i * 60} className="site-tile flex min-h-[220px] flex-col justify-between p-8 sm:p-10">
-            <p className="site-num text-[48px] sm:text-[64px]">
-              {tile.value}
-              <Note id={tile.note} />
-            </p>
-            <p className="mt-6 text-[19px] leading-snug text-[#6e6e73]">{tile.label}</p>
-          </Reveal>
-        ))}
-      </div>
-      <Reveal className="mt-10 text-center">
-        <p className="text-[17px] text-[#6e6e73]">{proof.extra}</p>
-      </Reveal>
-    </Panel>
-  );
-}
-
 export function Work({ projects = [] }) {
   const bySlug = new Map(projects.map((p) => [p.slug, p]));
-  const panels = workPanels.filter((panel) => bySlug.has(panel.slug));
+  const cards = workPanels.filter((panel) => panel.slug !== "minions-ai" && bySlug.has(panel.slug));
 
   return (
-    <section id="work">
-      <div className="site-white">
-        <div className="mx-auto max-w-[1024px] px-5 pb-20 pt-24 text-center sm:pb-24 sm:pt-32">
-          <Reveal>
-            <p className="site-eyebrow">Selected work</p>
-            <h2 className="site-display mt-3 text-[40px] sm:text-[56px]">Built for real businesses.</h2>
-            <Link href="/projects" className="site-link mt-5 text-[19px]">
-              See all work
-            </Link>
-          </Reveal>
-        </div>
-      </div>
-      {panels.map((panel, i) => {
-        const project = bySlug.get(panel.slug);
-        const tone = i % 2 === 0 ? "gray" : "white";
-        const image = panel.image;
-        return (
-          <Panel key={panel.slug} tone={tone} inner="!py-20 sm:!py-24">
-            <Reveal className="text-center">
-              <h3 className="site-display text-[32px] sm:text-[48px]">{panel.name}</h3>
-              <p className="site-sub mx-auto mt-3 max-w-[640px] text-[19px] sm:text-[24px]">{panel.line}</p>
-              <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[17px]">
-                <Link href={`/projects/${panel.slug}`} className="site-link">
-                  Read case study
-                </Link>
-                {project?.liveUrl ? (
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="site-link">
-                    Visit site
-                  </a>
-                ) : null}
-              </div>
-            </Reveal>
-            {image ? (
-              <Reveal delay={80} className="mx-auto mt-12 max-w-[880px]">
-                <div className="overflow-hidden rounded-[22px] border border-black/[0.06] bg-[#ffffff] shadow-[0_30px_60px_-40px_rgba(0,0,0,0.3)]">
-                  <div className="flex h-7 items-center gap-1.5 border-b border-black/[0.06] bg-[#fbfbfd] px-3.5">
-                    <span className="size-2.5 rounded-full bg-[#d2d2d7]" />
-                    <span className="size-2.5 rounded-full bg-[#d2d2d7]" />
-                    <span className="size-2.5 rounded-full bg-[#d2d2d7]" />
-                  </div>
-                  <div className="relative aspect-[16/9]">
+    <section className="site-gray" id="work">
+      <div className="mx-auto max-w-[1024px] px-5 py-24 sm:py-32">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="site-display text-[40px] sm:text-[56px]">Selected work.</h2>
+          <Link href="/projects" className="site-link pb-2 text-[17px]">
+            See all work
+          </Link>
+        </Reveal>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {cards.map((card, i) => (
+            <Reveal key={card.slug} delay={(i % 2) * 60} className="site-tile group overflow-hidden">
+              <Link href={`/projects/${card.slug}`} className="flex h-full flex-col">
+                <div className="px-8 pt-8 sm:px-10 sm:pt-10">
+                  <h3 className="text-[28px] font-semibold leading-tight tracking-[-0.02em] text-[#1d1d1f] sm:text-[32px]">
+                    {card.name}
+                  </h3>
+                  <p className="mt-2 text-[17px] leading-snug text-[#1d1d1f]">{card.line}</p>
+                  <span className="site-link mt-3 text-[17px]">Learn more</span>
+                </div>
+                {card.image ? (
+                  <div className="relative mt-8 aspect-[16/10] overflow-hidden">
                     <Image
-                      src={image}
-                      alt={`${panel.name} screenshot`}
+                      src={card.image}
+                      alt={`${card.name} screenshot`}
                       fill
-                      sizes="(max-width: 960px) 100vw, 880px"
-                      className="object-cover object-top"
+                      sizes="(max-width: 768px) 100vw, 500px"
+                      className="translate-x-[12%] translate-y-[6%] rounded-tl-[14px] object-cover object-left-top shadow-[0_0_0_1px_rgba(0,0,0,0.06)] transition-transform duration-500 ease-out group-hover:translate-y-[4%]"
                     />
                   </div>
-                </div>
-              </Reveal>
-            ) : null}
-            <Reveal className="mt-8 text-center">
-              <p className="text-[15px] text-[#6e6e73]">{panel.outcome}</p>
+                ) : null}
+              </Link>
             </Reveal>
-          </Panel>
-        );
-      })}
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
 
 export function AboutShort() {
   return (
-    <Panel tone="gray" id="about">
+    <Panel tone="white" id="about">
       <div className="grid items-center gap-12 md:grid-cols-[0.9fr_1.1fr]">
         <Reveal className="mx-auto w-full max-w-[360px]">
-          <div className="overflow-hidden rounded-[28px] bg-[#ffffff]">
+          <div className="overflow-hidden rounded-[28px] bg-[#f5f5f7]">
             <Image
               src={portrait}
               alt="Parvej Shah"

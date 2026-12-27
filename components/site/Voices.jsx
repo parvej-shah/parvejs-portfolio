@@ -12,7 +12,7 @@ export default function Voices({ items = [] }) {
   if (!lead) return null;
 
   return (
-    <section className="site-gray" id="voices">
+    <section className="site-white" id="voices">
       <div className="mx-auto max-w-[1024px] px-5 py-24 sm:py-32">
         <Reveal className="text-center">
           <p className="site-eyebrow">What people say</p>

@@ -98,8 +98,9 @@
   --site-text-2: #6e6e73;
   --site-gray: #f5f5f7;
   --site-hair: #d2d2d7;
-  --site-accent: #0e5c63;
-  --site-accent-dark: #0a464c;
+  --site-accent: #0071e3;
+  --site-accent-dark: #0077ed;
+  --site-link: #0066cc;
 }
 
 html {
@@ -657,7 +658,7 @@ body {
   text-wrap: pretty;
 }
 .site-link {
-  color: var(--site-accent);
+  color: var(--site-link);
   display: inline-flex;
   align-items: center;
   gap: 0.15em;
@@ -731,4 +732,31 @@ body {
 }
 .site-prose p + p {
   margin-top: 1.1em;
+}
+
+.site-black {
+  background: #000000;
+  color: #f5f5f7;
+}
+.site-black .site-link {
+  color: #2997ff;
+}
+.site-black .site-display {
+  color: #f5f5f7;
+}
+.site-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  border: 1px solid var(--site-accent);
+  color: var(--site-accent);
+  font-size: 17px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.site-btn-ghost:hover {
+  background: var(--site-accent);
+  color: #ffffff;
 }
