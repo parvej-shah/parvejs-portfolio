@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { RockinLetters } from "@/components/site/RockinValues";
 import Reveal from "@/components/Reveal";
 import portrait from "@/assets/images/banner-cutout.webp";
 import Voices from "@/components/site/Voices";
@@ -76,34 +77,7 @@ export default async function AboutPage() {
 
       <section className="site-gray">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 py-24 sm:py-32">
-          <Reveal>
-            <p className="site-eyebrow">Our values</p>
-            <h2
-              className="site-display mt-3 text-[56px] tracking-[0.06em] sm:text-[88px]"
-              aria-label="ROCKIN: Respect, Ownership, Client centricity, Kaizen, Integrity"
-            >
-              <span aria-hidden="true">
-                ROCK<span className="text-[var(--site-accent)]">IN</span>
-              </span>
-            </h2>
-          </Reveal>
-          {/* A plain list: the name, then what it means. No cards or extra lines. */}
-          <ul className="mt-14 border-b border-[#ddd6cb]">
-            {values.map((value, i) => (
-              <Reveal
-                as="li"
-                key={value.name}
-                delay={i * 50}
-                className="grid gap-2 border-t border-[#ddd6cb] py-7 sm:grid-cols-[280px_1fr] sm:items-baseline sm:gap-10 sm:py-9"
-              >
-                <h3 className="site-display text-[32px] sm:text-[40px]">
-                  <span className="text-[var(--site-accent)]">{value.name.slice(0, value.initial.length)}</span>
-                  {value.name.slice(value.initial.length)}
-                </h3>
-                <p className="text-[18px] leading-relaxed text-[#56656a] sm:text-[20px]">{value.text}</p>
-              </Reveal>
-            ))}
-          </ul>
+          <RockinLetters values={values} />
         </div>
       </section>
 
