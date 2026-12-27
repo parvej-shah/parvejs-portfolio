@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Note, Reveal } from "./Panel";
+import { Reveal } from "./Panel";
 import { aboutShort, goal, hero, minions, proof, workPanels } from "@/lib/site/content";
 import portrait from "@/assets/images/banner-cutout.webp";
 
@@ -82,7 +82,6 @@ export function MinionsBand() {
           <p>
             <span className="site-num block text-[56px] sm:text-[80px]">
               {lead.value}
-              <Note id={proof.leadNote} dark />
             </span>
             <span className="mt-2 block text-[16px] text-[#9fb1b4]">{lead.label} for one distributor, Oct to Dec 2026</span>
           </p>

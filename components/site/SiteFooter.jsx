@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getSection } from "@/lib/data/public";
-import { footnotes, nav, person, talk } from "@/lib/site/content";
+import { nav, person, talk } from "@/lib/site/content";
 import FooterHills from "./FooterHills";
 import FooterGate from "./FooterGate";
 
@@ -71,15 +71,7 @@ export default async function SiteFooter() {
               </a>
             </nav>
           </div>
-          <ol className="mt-3 space-y-1 text-[12px] leading-relaxed text-[#ffffff]/70">
-            {footnotes.map((note) => (
-              <li key={note.id} id={`note-${note.id}`} className="flex gap-1.5">
-                <span className="tabular-nums">{note.id}.</span>
-                <span>{note.text}</span>
-              </li>
-            ))}
-            <li>© {new Date().getFullYear()} {person.name}</li>
-          </ol>
+          <p className="mt-3 text-[12px] text-[#ffffff]/70">© {new Date().getFullYear()} {person.name}</p>
         </div>
         </div>
       </footer>
