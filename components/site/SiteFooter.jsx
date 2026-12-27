@@ -41,7 +41,10 @@ export default async function SiteFooter() {
           </a>
         </div>
 
-        <div className="mx-auto mt-auto w-full max-w-[1180px] px-5 pb-6 text-[#ffffff] sm:px-8">
+        {/* The bar has its own ink background, which blends into the bottom of
+            the hills, so its text keeps full contrast on every screen size. */}
+        <div className="mt-auto w-full bg-[#12242a]">
+        <div className="mx-auto w-full max-w-[1180px] px-5 pb-6 pt-2 text-[#ffffff] sm:px-8">
           <div className="flex flex-col gap-x-8 md:flex-row md:items-center">
             <Link href="/" className="site-display flex min-h-[44px] items-center text-[26px] !text-[#ffffff] md:mr-auto">
               Parvej Shah
@@ -73,6 +76,7 @@ export default async function SiteFooter() {
             ))}
             <li>© {new Date().getFullYear()} {person.name}</li>
           </ol>
+        </div>
         </div>
       </footer>
     </FooterGate>
