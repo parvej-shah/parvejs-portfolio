@@ -63,6 +63,7 @@ export function MinionsBand() {
               Minions<span className="text-[#9fd6d2]">.AI</span>
             </p>
             <h2 className="site-display mt-8 text-[52px] !leading-[1.02] sm:text-[88px]">{minions.bigLine}</h2>
+            <p className="mt-6 max-w-[520px] text-[19px] leading-snug text-[#c9d4d5] sm:text-[21px]">{minions.whatWeSell}</p>
             <a href={minions.priyaUrl} target="_blank" rel="noopener noreferrer" className="site-btn mt-10">
               Talk to Priya
             </a>
@@ -73,7 +74,6 @@ export function MinionsBand() {
               <blockquote className="site-display text-[34px] !leading-[1.2] sm:text-[42px]">
                 “Hi, I'm Priya, an AI assistant.”
               </blockquote>
-              <figcaption className="mt-4 text-[15px] text-[#9fb1b4]">Priya answers calls in Bangla.</figcaption>
             </figure>
           </Reveal>
         </div>
