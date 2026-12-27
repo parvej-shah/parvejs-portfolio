@@ -1,7 +1,7 @@
 /* Styles for the redesigned public site (components/site, app/about).
    Kept in its own file, imported after globals.css.
    Palette: warm paper, Minions ink, teal. Type: Instrument Serif display,
-   Inter text, Tiro Bangla for Bangla lines. */
+   Inter text. The site is English only. */
 :root {
   --site-text: #12242a;
   --site-text-2: #56656a;
@@ -38,11 +38,6 @@ body {
 .site-em {
   font-style: italic;
   color: var(--site-accent);
-}
-.site-bn,
-[lang="bn"] {
-  font-family: var(--font-bangla), "Noto Serif Bengali", serif;
-  letter-spacing: 0;
 }
 .site-sub {
   color: var(--site-text-2);

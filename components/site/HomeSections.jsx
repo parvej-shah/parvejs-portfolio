@@ -69,7 +69,7 @@ export function MinionsBand() {
             <p className="mt-5 text-[22px] font-semibold tracking-tight text-[#fbfaf7]">
               Minions<span className="text-[#9fd6d2]">.AI</span>
             </p>
-            <p className="site-display mt-8 text-[48px] !leading-[1.25] sm:text-[80px]" lang="bn">
+            <p className="site-display mt-8 text-[52px] !leading-[1.02] sm:text-[88px]">
               {minions.bigLine}
             </p>
             <p className="mt-6 max-w-[520px] text-[18px] leading-relaxed text-[#c9d4d5] sm:text-[20px]">{minions.tagline}</p>
@@ -86,11 +86,11 @@ export function MinionsBand() {
           <Reveal delay={80} className="self-end">
             <div className="border-l border-[#2a3d43] pl-7 sm:pl-10">
               <p className="text-[13px] uppercase tracking-[0.14em] text-[#9fb1b4]">How Priya answers the phone</p>
-              <p className="site-bn mt-5 text-[30px] leading-[1.4] text-[#fbfaf7] sm:text-[36px]" lang="bn">
-                “জি, আমি প্রিয়া, একটা এআই অ্যাসিস্ট্যান্ট।”
+              <p className="site-display mt-5 text-[34px] !leading-[1.2] sm:text-[42px]">
+                “Hi, I'm Priya, an AI assistant.”
               </p>
               <p className="mt-4 text-[16px] leading-relaxed text-[#9fb1b4]">
-                Priya takes orders, confirms deliveries and calls customers about payments, in everyday Bangla.
+                She speaks everyday Bangla with your customers. She takes orders, confirms deliveries and reminds people about payments.
               </p>
               <a href={minions.priyaUrl} target="_blank" rel="noopener noreferrer" className="site-link mt-5 text-[15px]">
                 Hear a real call
@@ -145,7 +145,7 @@ export function Work({ projects = [] }) {
             </h2>
           </div>
           <p className="site-sub max-w-[520px] text-[18px] lg:justify-self-end">
-            Products I built before Minions.AI, for a coaching centre, online shops, a research team and a University of Dhaka centre.
+            Products I built before Minions.AI, for a coaching centre, online shops, an annotation team and a University of Dhaka research centre.
           </p>
         </Reveal>
 

@@ -87,9 +87,33 @@ function revivePostDates<T extends { publishedAt: Date | string | null; createdA
   };
 }
 
-function reviveProjectDates<T extends { createdAt: Date | string; updatedAt: Date | string }>(project: T) {
+// Screenshots kept in the CMS but left off the public site: their text is in
+// Bangla (the site is English only), or they show other people's names,
+// numbers or accounts, or an old Minions.AI landing page.
+const HIDDEN_PUBLIC_IMAGES = [
+  "mathpro-home",
+  "mathpro-courses",
+  "mathpro-features",
+  "codervai-home",
+  "codervai-courses",
+  "codervai-module-dashboard",
+  "badhan-records",
+  "genmorphics-home",
+  "minions-landing",
+  "minions-crew",
+];
+
+function isHiddenImage(url: string) {
+  const file = url.split("/").pop()?.split("?")[0]?.replace(/\.[a-z0-9]+$/i, "") ?? "";
+  return HIDDEN_PUBLIC_IMAGES.includes(file);
+}
+
+function reviveProjectDates<
+  T extends { createdAt: Date | string; updatedAt: Date | string; gallery?: Array<{ url: string }> },
+>(project: T) {
   return {
     ...project,
+    ...(project.gallery ? { gallery: project.gallery.filter((asset) => !isHiddenImage(asset.url)) } : {}),
     createdAt: new Date(project.createdAt),
     updatedAt: new Date(project.updatedAt),
   };
