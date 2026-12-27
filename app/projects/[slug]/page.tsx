@@ -301,7 +301,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <section className="site-white">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 pb-16 pt-16 sm:pb-20 sm:pt-24">
           <Reveal>
-            <Link href="/projects" className="site-eyebrow hover:text-[#12242a]">
+            <Link href="/projects" className="site-eyebrow inline-block py-2 hover:text-[#12242a]">
               Work
             </Link>
             <h1 className="site-display mt-4 max-w-[860px] text-[44px] sm:text-[64px]">{project.title}</h1>

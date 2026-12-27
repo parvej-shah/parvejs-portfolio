@@ -77,7 +77,7 @@ export default async function CaseStudyPage({ params }) {
         <div className="mx-auto max-w-[1180px] px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
           <Reveal>
             <nav aria-label="Breadcrumb" className="text-[14px] text-[#56656a]">
-              <Link href="/case-studies" className="hover:text-[#12242a]">
+              <Link href="/case-studies" className="inline-block py-2 hover:text-[#12242a]">
                 Case studies
               </Link>
               <span aria-hidden="true"> / </span>

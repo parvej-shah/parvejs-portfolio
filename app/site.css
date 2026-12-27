@@ -179,3 +179,21 @@ body {
 .site-black .site-btn:hover {
   background: #9fd6d2;
 }
+
+/* Keep anchor targets (like #talk) clear of the sticky 64px header. */
+html {
+  scroll-padding-top: 76px;
+}
+/* Safety net against a stray pixel of sideways scroll on small phones. */
+body {
+  overflow-x: clip;
+}
+/* Google's spam check box is a fixed 304px wide; shrink it on the narrowest
+   phones so it fits inside the form. */
+@media (max-width: 359px) {
+  .recaptcha-fit {
+    transform: scale(0.86);
+    transform-origin: 0 0;
+    height: 67px;
+  }
+}

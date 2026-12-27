@@ -30,7 +30,7 @@ export default function Talk({ tone = "white" }) {
             free times side by side without scrolling inside the box. */}
         <div className="mt-14 grid gap-4">
           <Reveal className="site-tile overflow-hidden">
-            <div className="px-8 pt-8">
+            <div className="px-5 pt-6 sm:px-8 sm:pt-8">
               <h3 className="site-display text-[30px]">Book a 15-minute call</h3>
               
             </div>
@@ -42,7 +42,7 @@ export default function Talk({ tone = "white" }) {
               allow="camera; microphone; autoplay; clipboard-write"
             />
           </Reveal>
-          <Reveal delay={80} className="site-tile p-8 lg:max-w-[720px]">
+          <Reveal delay={80} className="site-tile p-5 sm:p-8 lg:max-w-[720px]">
             <MessageForm />
           </Reveal>
         </div>
@@ -157,12 +157,14 @@ function MessageForm() {
         />
       </label>
 
-      <ReCaptcha
-        ref={recaptchaRef}
-        theme="light"
-        onVerify={(t) => setToken(t)}
-        onExpire={() => setToken("")}
-      />
+      <div className="recaptcha-fit">
+        <ReCaptcha
+          ref={recaptchaRef}
+          theme="light"
+          onVerify={(t) => setToken(t)}
+          onExpire={() => setToken("")}
+        />
+      </div>
 
       <div role="status" aria-live="polite">
         {status.message ? (

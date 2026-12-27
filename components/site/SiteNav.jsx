@@ -11,6 +11,20 @@ export default function SiteNav() {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  // While the phone menu is open: Escape closes it and the page behind it
+  // doesn't scroll.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   if (pathname?.startsWith("/admin")) return null;
 
   return (
@@ -20,7 +34,7 @@ export default function SiteNav() {
           Parvej Shah
         </Link>
 
-        <div className="hidden items-center gap-8 sm:flex">
+        <div className="hidden items-center gap-6 sm:flex lg:gap-8">
           {nav.map((item) => {
             const active = pathname === item.href || pathname?.startsWith(`${item.href}/`);
             return (
@@ -28,13 +42,13 @@ export default function SiteNav() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`transition-colors hover:text-[#12242a] ${active ? "text-[#12242a]" : "text-[#12242a]/65"}`}
+                className={`py-2 transition-colors hover:text-[#12242a] ${active ? "text-[#12242a]" : "text-[#12242a]/65"}`}
               >
                 {item.label}
               </Link>
             );
           })}
-          <Link href="/#talk" className="site-link text-[15px]">
+          <Link href="/#talk" className="site-link py-2 text-[15px]">
             Book a call
           </Link>
         </div>
@@ -58,17 +72,17 @@ export default function SiteNav() {
       </nav>
 
       {open ? (
-        <div className="border-t border-black/[0.06] bg-[#fbfaf7] px-5 pb-8 pt-4 sm:hidden">
+        <div className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-black/[0.06] bg-[#fbfaf7] px-5 pb-8 pt-4 sm:hidden">
           <ul className="space-y-1">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="site-display block py-2 text-[36px]">
+                <Link href={item.href} onClick={() => setOpen(false)} className="site-display block py-2 text-[36px]">
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/#talk" className="site-display block py-2 text-[36px] italic !text-[var(--site-accent)]">
+              <Link href="/#talk" onClick={() => setOpen(false)} className="site-display block py-2 text-[36px] italic !text-[var(--site-accent)]">
                 Book a call
               </Link>
             </li>

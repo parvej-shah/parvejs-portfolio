@@ -339,7 +339,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
       <section className="site-white">
         <div className="mx-auto max-w-[760px] px-5 pb-12 pt-16 sm:pt-24">
           <Reveal>
-            <Link href="/blog" className="site-eyebrow hover:text-[#12242a]">
+            <Link href="/blog" className="site-eyebrow inline-block py-2 hover:text-[#12242a]">
               Writing
             </Link>
             <h1 className="site-display mt-4 text-[38px] sm:text-[56px]">{post.title}</h1>
