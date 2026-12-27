@@ -42,7 +42,7 @@ export default function Talk({ tone = "white" }) {
               allow="camera; microphone; autoplay; clipboard-write"
             />
           </Reveal>
-          <Reveal delay={80} className="site-tile p-5 sm:p-8 lg:max-w-[720px]">
+          <Reveal delay={80} className="site-tile min-w-0 p-5 sm:p-8 lg:max-w-[720px]">
             <MessageForm />
           </Reveal>
         </div>
@@ -157,7 +157,7 @@ function MessageForm() {
         />
       </label>
 
-      <div className="recaptcha-fit">
+      <div className="recaptcha-fit min-w-0 max-w-full">
         <ReCaptcha
           ref={recaptchaRef}
           theme="light"

@@ -190,10 +190,16 @@ body {
 }
 /* Google's spam check box is a fixed 304px wide; shrink it on the narrowest
    phones so it fits inside the form. */
+@media (max-width: 383px) {
+  .recaptcha-fit {
+    transform: scale(0.9);
+    transform-origin: 0 0;
+    height: 70px;
+  }
+}
 @media (max-width: 359px) {
   .recaptcha-fit {
-    transform: scale(0.86);
-    transform-origin: 0 0;
-    height: 67px;
+    transform: scale(0.78);
+    height: 61px;
   }
 }
