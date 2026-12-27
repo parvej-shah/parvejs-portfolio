@@ -35,7 +35,7 @@ export default async function BlogPage() {
         <div className="mx-auto max-w-[760px] px-5 pb-12 pt-20 sm:pt-28">
           <Reveal>
             <p className="site-eyebrow">Writing</p>
-            <h1 className="site-display mt-4 text-[44px] sm:text-[64px]">What I'm learning.</h1>
+            <h1 className="site-display mt-4 text-[44px] sm:text-[64px]">What I'm <em>learning.</em></h1>
             <p className="site-sub mt-5 text-[19px] sm:text-[21px]">
               Notes from building Minions.AI: voice AI, the systems behind it, and what shipping real products teaches you.
             </p>

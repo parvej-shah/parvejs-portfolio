@@ -318,12 +318,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
       {project.outcome ? (
         <section className="site-gray">
-          <div className="mx-auto max-w-[880px] px-5 py-20 text-center sm:py-24">
+          <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 sm:py-24">
             <Reveal>
               <p className="site-eyebrow">Outcome</p>
-              <p className="site-display mt-4 text-[32px] sm:text-[44px]">{project.outcome}</p>
+              <p className="site-display mt-4 max-w-[900px] text-[34px] sm:text-[52px]">{project.outcome}</p>
               {project.outcomeContext ? (
-                <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-relaxed text-[#56656a]">
+                <p className="mt-5 max-w-[620px] text-[17px] leading-relaxed text-[#56656a]">
                   {project.outcomeContext}
                 </p>
               ) : null}
@@ -407,7 +407,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </section>
 
       <section className="site-white">
-        <div className="mx-auto max-w-[720px] px-5 py-24 text-center">
+        <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8">
           <Reveal>
             <h2 className="site-display text-[36px] sm:text-[48px]">Want something like this?</h2>
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[17px]">

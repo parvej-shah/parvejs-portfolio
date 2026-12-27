@@ -12,14 +12,15 @@ export default function Voices({ items = [] }) {
   if (!lead) return null;
 
   return (
-    <section className="site-white" id="voices">
+    <section className="site-gray" id="voices">
       <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
         <Reveal>
           <p className="site-eyebrow">What people say</p>
-          <span aria-hidden="true" className="site-display mt-4 block text-[96px] !leading-[0.6] text-[var(--site-accent)]">“</span>
-          <blockquote className="site-display mt-2 text-[28px] !leading-[1.25] sm:text-[36px]">
+          <blockquote className="site-display mt-6 text-[26px] !leading-[1.25] sm:text-[31px]">
+            <span className="text-[var(--site-accent)]">“</span>
             {lead.quote}
+            <span className="text-[var(--site-accent)]">”</span>
           </blockquote>
           <p className="mt-7 text-[16px] font-medium text-[#12242a]">{lead.name}</p>
           <p className="text-[15px] text-[#56656a]">{lead.role}</p>
@@ -49,9 +50,8 @@ export default function Voices({ items = [] }) {
                   sizes="(max-width: 960px) 100vw, 880px"
                   className="object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
                 />
-                <span className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                <span className="absolute bottom-6 left-6 flex items-center gap-3 text-left text-[#ffffff]">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-[#ffffff]/90 text-[#12242a] transition-transform duration-300 group-hover:scale-105">
+                                <span className="absolute bottom-5 right-5 flex items-center gap-3 rounded-[10px] bg-[#12242a]/85 py-2 pl-2 pr-4 text-left text-[#ffffff] backdrop-blur-sm">
+                  <span className="flex size-10 items-center justify-center rounded-[8px] bg-[#fbfaf7] text-[#12242a] transition-transform duration-300 group-hover:scale-105">
                     <svg viewBox="0 0 24 24" className="ml-0.5 size-5 fill-current" aria-hidden="true">
                       <path d="M8 5v14l11-7z" />
                     </svg>

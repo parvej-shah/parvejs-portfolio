@@ -47,10 +47,10 @@ export default async function ProjectsPage() {
   return (
     <main>
       <section className="site-white">
-        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 pb-16 pt-20 sm:pb-20 sm:pt-28">
+        <div className="mx-auto max-w-[1180px] px-5 sm:px-8 pb-12 pt-20 sm:pb-16 sm:pt-28">
           <Reveal>
             <p className="site-eyebrow">Work</p>
-            <h1 className="site-display mt-4 text-[44px] sm:text-[64px]">Built for real businesses.</h1>
+            <h1 className="site-display mt-4 text-[44px] sm:text-[64px]">Built for real <em>businesses.</em></h1>
             <p className="site-sub mt-5 max-w-[640px] text-[19px] sm:text-[21px]">
               I build Bangla voice agents and the systems behind them, from phone calls to CRM updates. Here is the work,
               with what each project actually changed.
@@ -59,51 +59,56 @@ export default async function ProjectsPage() {
         </div>
       </section>
 
-      <section className="site-gray">
-        <div className="mx-auto grid max-w-[1180px] gap-5 px-5 sm:px-8 py-20 sm:grid-cols-2 sm:py-24">
+      <section className="site-white">
+        <div className="mx-auto max-w-[1180px] px-5 pb-24 sm:px-8 sm:pb-32">
           {projects.length === 0 ? (
-            <p className="text-center text-[17px] text-[#56656a] sm:col-span-2">No published projects yet.</p>
+            <p className="text-[17px] text-[#56656a]">No published projects yet.</p>
           ) : null}
-          {projects.map((project, index) => {
-            const image = project.gallery[0] ?? null;
-            const line = lines.get(project.slug) || project.outcome || proofLine(project.results);
-            return (
-              <Reveal
-                key={project.id}
-                as="article"
-                delay={(index % 2) * 60}
-                className="site-tile group flex flex-col overflow-hidden"
-              >
-                <Link href={`/projects/${project.slug}`} className="flex flex-1 flex-col">
-                  <div className="p-8 pb-6">
-                    <p className="text-[13px] text-[#56656a]">{project.client || "Independent product"}</p>
-                    <h2 className="mt-1 site-display text-[32px]">
-                      {project.title}
-                    </h2>
-                    {line ? <p className="mt-3 text-[17px] leading-snug text-[#56656a]">{line}</p> : null}
-                    <span className="site-link mt-4 text-[17px]">Read case study</span>
-                  </div>
-                  <div className="relative mt-auto aspect-[16/10] overflow-hidden bg-[#f3efe8]">
+          <ol className="border-b border-[#ddd6cb]">
+            {projects.map((project, index) => {
+              const image = project.gallery[0] ?? null;
+              const line = lines.get(project.slug) || project.outcome || proofLine(project.results);
+              return (
+                <Reveal key={project.id} as="li" delay={(index % 3) * 50} className="border-t border-[#ddd6cb]">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="group grid gap-5 py-8 sm:grid-cols-[56px_1fr_280px] sm:gap-8 sm:py-10"
+                  >
+                    <span className="site-num text-[20px] text-[#56656a] sm:pt-4">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="block">
+                      <span className="block text-[13px] text-[#56656a]">{project.client || "Independent product"}</span>
+                      <span className="site-display mt-1 block text-[34px] transition-colors group-hover:text-[var(--site-accent)] sm:text-[44px]">
+                        {project.title}
+                      </span>
+                      {line ? (
+                        <span className="mt-2 block max-w-[580px] text-[16px] leading-relaxed text-[#56656a] sm:text-[17px]">{line}</span>
+                      ) : null}
+                      <span className="site-link mt-4 text-[15px]">Read case study</span>
+                    </span>
                     {image ? (
-                      <Image
-                        src={image.url}
-                        alt={image.alt || project.title}
-                        fill
-                        sizes="(max-width: 640px) 100vw, 500px"
-                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                        priority={index < 2}
-                      />
-                    ) : null}
-                  </div>
-                </Link>
-              </Reveal>
-            );
-          })}
+                      <span className="relative block aspect-[16/10] overflow-hidden rounded-[10px] border border-[#ddd6cb] bg-[#f3efe8]">
+                        <Image
+                          src={image.url}
+                          alt={image.alt || project.title}
+                          fill
+                          sizes="(max-width: 640px) 100vw, 280px"
+                          className="object-cover object-left-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                          priority={index < 2}
+                        />
+                      </span>
+                    ) : (
+                      <span className="hidden sm:block" />
+                    )}
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
-      <section className="site-white">
-        <div className="mx-auto max-w-[720px] px-5 py-24 text-center">
+      <section className="site-gray">
+        <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8">
           <Reveal>
             <h2 className="site-display text-[36px] sm:text-[48px]">Have calls your team can't keep up with?</h2>
             <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[17px]">

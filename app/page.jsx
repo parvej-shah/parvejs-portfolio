@@ -23,7 +23,7 @@ export default async function Home() {
       <MinionsBand />
       <Work projects={projects} />
       <Voices items={testimonialsSection?.items ?? []} />
-      <Writing posts={latestPosts} tone="gray" />
+      <Writing posts={latestPosts} tone="white" />
       <AboutShort />
       <Talk />
     </main>

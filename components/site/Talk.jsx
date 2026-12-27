@@ -17,7 +17,7 @@ export default function Talk() {
   const calEmbedUrl = `${calUrl}?embed=true&theme=light&layout=month_view`;
 
   return (
-    <section className="site-gray" id="talk">
+    <section className="site-white" id="talk">
       <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
         <Reveal className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
           <h2 className="site-display text-[56px] sm:text-[88px]">{talk.heading}</h2>

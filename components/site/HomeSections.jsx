@@ -111,11 +111,11 @@ export function MinionsBand() {
               <Reveal
                 key={tile.label}
                 delay={i * 60}
-                className={`pr-4 ${i % 2 ? "border-l border-[#2a3d43] pl-5" : ""} lg:border-l lg:border-[#2a3d43] lg:pl-6 ${i === 0 ? "lg:border-l-0 lg:pl-0" : ""}`}
+                className={`pr-4 ${i === 0 ? "" : i % 2 ? "border-l border-[#2a3d43] pl-5 lg:pl-6" : "lg:border-l lg:border-[#2a3d43] lg:pl-6"}`}
               >
                 <dt className="sr-only">{tile.label}</dt>
                 <dd>
-                  <span className="site-num block text-[40px] sm:text-[56px]">
+                  <span className="site-num block whitespace-nowrap text-[34px] sm:text-[48px]">
                     {tile.value}
                     <Note id={tile.note} dark />
                   </span>
@@ -154,9 +154,9 @@ export function Work({ projects = [] }) {
             <Reveal as="li" key={row.slug} delay={i * 50} className="border-t border-[#ddd6cb]">
               <Link
                 href={`/projects/${row.slug}`}
-                className="group grid items-center gap-5 py-8 sm:grid-cols-[56px_1fr_260px] sm:gap-8 sm:py-10"
+                className="group grid gap-5 py-8 sm:grid-cols-[56px_1fr_260px] sm:gap-8 sm:py-10"
               >
-                <span className="site-num text-[20px] text-[#56656a]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="site-num text-[20px] text-[#56656a] sm:pt-4">{String(i + 1).padStart(2, "0")}</span>
                 <span className="block">
                   <span className="site-display block text-[34px] transition-colors group-hover:text-[var(--site-accent)] sm:text-[44px]">
                     {row.name}

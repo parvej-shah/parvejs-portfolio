@@ -24,7 +24,10 @@ export default function AboutPage() {
           <div className="grid items-end gap-12 md:grid-cols-[1.2fr_0.8fr]">
             <Reveal>
               <p className="site-eyebrow">About</p>
-              <h1 className="site-display mt-4 text-[44px] sm:text-[64px]">{belief}</h1>
+              <h1 className="site-display mt-4 text-[44px] sm:text-[64px]">
+                {belief.replace(/human\.$/, "")}
+                <em>human.</em>
+              </h1>
               <p className="site-sub mt-6 max-w-[560px] text-[19px] sm:text-[21px]">{person.linkedinHeadline}</p>
             </Reveal>
             <Reveal delay={80} className="mx-auto w-full max-w-[320px]">
