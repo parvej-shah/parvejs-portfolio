@@ -26,7 +26,9 @@ export default function Talk({ tone = "white" }) {
           </a>
         </Reveal>
 
-        <div className="mt-14 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+        {/* The calendar gets the full width, so Cal.com shows the month and the
+            free times side by side without scrolling inside the box. */}
+        <div className="mt-14 grid gap-4">
           <Reveal className="site-tile overflow-hidden">
             <div className="px-8 pt-8">
               <h3 className="site-display text-[30px]">Book a 15-minute call</h3>
@@ -35,12 +37,12 @@ export default function Talk({ tone = "white" }) {
             <iframe
               src={calEmbedUrl}
               title="Book a 15-minute call with Parvej Shah"
-              className="mt-4 block h-[620px] w-full border-0"
+              className="mt-4 block h-[1080px] w-full border-0 md:h-[700px]"
               loading="lazy"
               allow="camera; microphone; autoplay; clipboard-write"
             />
           </Reveal>
-          <Reveal delay={80} className="site-tile p-8">
+          <Reveal delay={80} className="site-tile p-8 lg:max-w-[720px]">
             <MessageForm />
           </Reveal>
         </div>
