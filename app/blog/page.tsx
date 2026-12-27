@@ -30,7 +30,7 @@ export default async function BlogPage() {
   );
 
   return (
-    <main>
+    <main id="main">
       <section className="site-white">
         <div className="mx-auto max-w-[760px] px-5 pb-12 pt-20 sm:pt-28">
           <Reveal>

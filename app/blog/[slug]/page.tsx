@@ -326,7 +326,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
   };
 
   return (
-    <main>
+    <main id="main">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}

@@ -13,8 +13,7 @@ export default function Writing({ posts = [], tone = "white" }) {
       <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="site-eyebrow">Writing</p>
-            <h2 className="site-display mt-3 text-[40px] sm:text-[56px]">What I'm <em>learning.</em></h2>
+            <h2 className="site-display text-[40px] sm:text-[56px]">What I'm <em>learning.</em></h2>
           </div>
           <Link href="/blog" className="site-link text-[17px]">
             All writing

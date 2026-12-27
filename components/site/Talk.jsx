@@ -9,7 +9,7 @@ import { person, talk } from "@/lib/site/content";
 const field =
   "w-full rounded-[10px] border border-[#ddd6cb] bg-[#ffffff] px-4 py-3 text-[17px] text-[#12242a] placeholder:text-[#9fb1b4] outline-none transition-colors focus:border-[var(--site-accent)] focus:ring-4 focus:ring-[var(--site-accent)]/15 disabled:opacity-60";
 
-export default function Talk() {
+export default function Talk({ tone = "white" }) {
   const calLink = process.env.NEXT_PUBLIC_CAL_LINK || "parvejshah/15min";
   const calUrl = `https://cal.com/${calLink}`;
   // The iframe is shown straight away. The old page hid it until onLoad, which
@@ -17,28 +17,20 @@ export default function Talk() {
   const calEmbedUrl = `${calUrl}?embed=true&theme=light&layout=month_view`;
 
   return (
-    <section className="site-white" id="talk">
+    <section className={tone === "gray" ? "site-gray" : "site-white"} id="talk">
       <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
         <Reveal className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
           <h2 className="site-display text-[56px] sm:text-[88px]">{talk.heading}</h2>
-          <div>
-          <p className="site-sub max-w-[480px] text-[19px] sm:text-[21px]">{talk.sub}</p>
-          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[16px]">
-            <a href={`mailto:${person.email}`} className="site-link">
-              Email me
-            </a>
-            <a href={calUrl} target="_blank" rel="noopener noreferrer" className="site-link">
-              Open the calendar in Cal.com
-            </a>
-          </div>
-          </div>
+          <a href={`mailto:${person.email}`} className="site-link text-[16px] lg:justify-self-end">
+            {person.email}
+          </a>
         </Reveal>
 
         <div className="mt-14 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
           <Reveal className="site-tile overflow-hidden">
             <div className="px-8 pt-8">
               <h3 className="site-display text-[30px]">Book a 15-minute call</h3>
-              <p className="mt-1 text-[15px] text-[#56656a]">Pick a time that suits you. You'll get a meeting link by email.</p>
+              
             </div>
             <iframe
               src={calEmbedUrl}
@@ -133,7 +125,6 @@ function MessageForm() {
     <form onSubmit={onSubmit} className="flex h-full flex-col gap-4" noValidate>
       <div>
         <h3 className="site-display text-[30px]">Send a message</h3>
-        <p className="mt-1 text-[15px] text-[#56656a]">A sentence or two is enough to start.</p>
       </div>
 
       <label className="block">

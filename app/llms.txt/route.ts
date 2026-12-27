@@ -1,9 +1,13 @@
 import { getPublishedProjects, getPublishedPosts, getSection } from "@/lib/data/public";
+import { caseStudies, caseStudyDefinitions } from "@/lib/site/caseStudies";
+import { faq, person } from "@/lib/site/content";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-static";
 export const revalidate = 86400;
 
+// A plain summary for AI assistants and answer engines. It repeats only what
+// the site itself shows, with every figure's label, period and source.
 export async function GET() {
   const [seoSection, projects, posts] = await Promise.all([
     getSection("seo"),
@@ -12,55 +16,47 @@ export async function GET() {
   ]);
 
   const siteUrl = seoSection?.siteUrl || "https://parvejshah.com";
+  const earlier = projects.filter((p) => p.slug !== "minions-ai");
 
-  let content = `# Parvej Shah — Software Engineer & AI Systems Developer
+  const content = `# Parvej Shah
 
-> Parvej Shah is a software engineer and AI systems developer. He builds production AI voice pipelines, high-concurrency webhook infrastructure, local-first web applications, and full-stack systems with Next.js, TypeScript, PostgreSQL, and Redis.
+> Parvej Shah is the founder of Minions.AI, a company in Dhaka, Bangladesh that builds AI voice agents that make and answer phone calls in Bangla. He believes AI should give businesses more time to be human.
 
-## Professional Summary
-- **Name**: Parvej Shah
-- **Title**: Software Engineer & AI Systems Developer
-- **Organization / Affiliation**: CoderVai
-- **Location**: Worldwide · Remote
-- **Email**: parvejshahlabib007@gmail.com
-- **Website**: ${siteUrl}
-- **Core Stack**: Next.js (App Router, RSC, Turbopack), React 19, TypeScript, Node.js, Python, PostgreSQL, Prisma ORM, PGVector, Supabase RLS, Redis, BullMQ, Retell AI, n8n, Cloudflare R2, WebRTC/SIP.
+- Name: Parvej Shah (also written Parvej Shah Labib)
+- Role: ${person.role}
+- Location: ${person.location}
+- Company website: https://www.getminions.ai
+- Personal website: ${siteUrl}
+- LinkedIn: https://www.linkedin.com/in/parvej-shah
+- GitHub: https://github.com/parvej-shah
+- Email: ${person.email}
 
-## Notable Real-World Projects & Engineering Achievements
-${projects
+## Minions.AI case studies
+
+Each case study carries a label: production, pilot, our own use, demo, or in testing. Cases 1 and 2 are the same client. No client is named.
+
+${caseStudies
   .map(
-    (p) => `### [${p.title}](${siteUrl}/projects/${p.slug})
-- **Client/Affiliation**: ${p.client || "Independent Product"}
-- **Role**: ${p.role || "Lead Full-Stack Developer"}
-- **Tech Stack**: ${p.techStack.join(", ")}
-- **Overview**: ${p.summary}
-- **Key Metrics & Outcomes**: ${p.results || "Production-grade deployment"}`
+    (c) => `### ${c.number}. [${c.title}](${siteUrl}/case-studies/${c.slug})
+- Label: ${c.label}
+- Sector: ${c.sector}
+- Language: ${c.language}
+- Summary: ${c.summary}
+- Result: ${c.headline.value} ${c.headline.text}. Period: ${c.period}. Source: ${c.source}`
   )
   .join("\n\n")}
 
-## In-Depth Technical Articles & Publications
-${posts
-  .map(
-    (p) => `- [${p.title}](${siteUrl}/blog/${p.slug}): ${p.excerpt}`
-  )
-  .join("\n")}
+### How the figures are counted
+${caseStudyDefinitions.map((d) => `- ${d.term}: ${d.text}`).join("\n")}
 
-## Official Developer Profiles & Entity References
-- **Portfolio Website**: ${siteUrl}
-- **GitHub**: https://github.com/parvej-shah
-- **LinkedIn**: https://www.linkedin.com/in/parvej-shah
-- **DEV Community**: https://dev.to/parvejshah
-- **Hashnode**: https://parvejshah.hashnode.dev
-- **Medium**: https://medium.com/@parvejshah
-- **Peerlist**: https://peerlist.io/parvejshah
-- **Product Hunt**: https://www.producthunt.com/@parvejshah
+## Questions and answers
+${faq.map((item) => `### ${item.q}\n${item.a}`).join("\n\n")}
 
-## Engineering Specializations
-1. **High-Throughput Web Applications**: Next.js App Router, React Server Components (RSC), SSR with sub-50ms TTFB.
-2. **AI & Voice Engineering**: Sub-1.8s voice round-trip pipelines with WebRTC, SIP, Neural VAD, and deterministic multi-agent state machines.
-3. **EdTech & Mathematical Rendering**: Zero-CLS KaTeX server-side rendering and high-concurrency learning platforms.
-4. **FinTech & E-Commerce Webhooks**: Idempotent payment processing (bKash, Nagad), Redis deduplication, and BullMQ queue architectures.
-5. **Offline-First Architectures**: IndexedDB and Service Worker caching for critical volunteer and emergency applications.
+## Earlier products
+${earlier.map((p) => `- [${p.title}](${siteUrl}/projects/${p.slug}): ${p.summary}`).join("\n")}
+
+## Writing
+${posts.map((p) => `- [${p.title}](${siteUrl}/blog/${p.slug}): ${p.excerpt}`).join("\n")}
 `;
 
   return new NextResponse(content, {
@@ -70,4 +66,3 @@ ${posts
     },
   });
 }
-

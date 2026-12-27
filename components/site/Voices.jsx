@@ -6,20 +6,26 @@ import Reveal from "@/components/Reveal";
 
 const VIDEO_ID = "MTt38ImF6ZU";
 
-export default function Voices({ items = [] }) {
+// A short, word-for-word excerpt from Abdul Aziz's recommendation, for the
+// homepage. The full quote and the other recommendations are on /about.
+const SHORT_QUOTE = "He always over-delivers beyond what he commits to.";
+
+export default function Voices({ items = [], compact = false, tone = "gray" }) {
   const [playing, setPlaying] = useState(false);
   const [lead, ...rest] = items;
   if (!lead) return null;
 
   return (
-    <section className="site-gray" id="voices">
+    <section className={tone === "gray" ? "site-gray" : "site-white"} id="voices">
       <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-16">
         <Reveal>
-          <p className="site-eyebrow">What people say</p>
-          <blockquote className="site-display mt-6 text-[26px] !leading-[1.25] sm:text-[31px]">
+          {compact ? null : <p className="site-eyebrow">What people say</p>}
+          <blockquote
+            className={`site-display ${compact ? "text-[36px] !leading-[1.15] sm:text-[52px]" : "mt-6 text-[26px] !leading-[1.25] sm:text-[31px]"}`}
+          >
             <span className="text-[var(--site-accent)]">“</span>
-            {lead.quote}
+            {compact ? SHORT_QUOTE : lead.quote}
             <span className="text-[var(--site-accent)]">”</span>
           </blockquote>
           <p className="mt-7 text-[16px] font-medium text-[#12242a]">{lead.name}</p>
@@ -67,7 +73,7 @@ export default function Voices({ items = [] }) {
         </Reveal>
         </div>
 
-        {rest.length ? (
+        {!compact && rest.length ? (
           <div className="mt-16 grid gap-4 md:grid-cols-2">
             {rest.map((item, i) => (
               <Reveal key={item.name} delay={i * 60} className="site-tile flex flex-col justify-between p-8">

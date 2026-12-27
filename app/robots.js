@@ -6,10 +6,16 @@ export default async function robots() {
   const seo = await getSection("seo");
   const siteUrl = seo?.siteUrl || defaultSiteUrl;
 
+  // Previews must stay out of search indexes; production stays indexable.
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") {
+    return { rules: { userAgent: "*", disallow: "/" } };
+  }
+
   return {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/admin", "/api/", "/login"],
     },
     sitemap: `${siteUrl}/sitemap.xml`,
   };

@@ -1,3 +1,4 @@
+import { caseStudies } from "@/lib/site/caseStudies";
 import { getPublishedPosts, getPublishedProjects, getSection } from "@/lib/data/public";
 
 const defaultSiteUrl = "https://parvejshah.com";
@@ -24,6 +25,18 @@ export default async function sitemap() {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/case-studies`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    ...caseStudies.map((c) => ({
+      url: `${baseUrl}/case-studies/${c.slug}`,
+      lastModified: new Date("2026-12-27"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    })),
+    {
       url: `${baseUrl}/projects`,
       lastModified: new Date(),
       changeFrequency: "weekly",
@@ -35,7 +48,7 @@ export default async function sitemap() {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...projects.map((project) => ({
+    ...projects.filter((project) => project.slug !== "minions-ai").map((project) => ({
       url: `${baseUrl}/projects/${project.slug}`,
       lastModified: project.updatedAt,
       changeFrequency: "monthly",

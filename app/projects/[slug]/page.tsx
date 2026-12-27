@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
@@ -188,8 +188,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+// The Minions.AI CMS entry still describes the demo receptionist as a live
+// client and uses figures the case studies file could not support, so its
+// URL now leads to the case studies. The slug itself stays in the CMS.
+const MOVED_TO_CASE_STUDIES = new Set(["minions-ai"]);
+
 export default async function ProjectDetailPage({ params }: PageProps) {
   const { slug } = await params;
+  if (MOVED_TO_CASE_STUDIES.has(slug)) permanentRedirect("/case-studies");
   const project = await getProjectBySlug(slug);
 
   if (!project) notFound();
@@ -282,7 +288,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   ];
 
   return (
-    <main>
+    <main id="main">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}

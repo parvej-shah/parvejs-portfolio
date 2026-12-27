@@ -7,7 +7,7 @@ import { workPanels } from "@/lib/site/content";
 
 const projectsTitle = "Work | Parvej Shah";
 const projectsDescription =
-  "Products Parvej Shah has built: Minions.AI voice agents and the systems behind them, plus platforms for education, workforce and commerce clients.";
+  "Products Parvej Shah built for education, commerce, research and workforce clients, before and alongside Minions.AI.";
 
 export const metadata: Metadata = {
   title: projectsTitle,
@@ -41,19 +41,19 @@ function proofLine(results: string | null): string | null {
 }
 
 export default async function ProjectsPage() {
-  const projects = await getPublishedProjects();
+  const projects = (await getPublishedProjects()).filter((p) => p.slug !== "minions-ai");
   const lines = new Map(workPanels.map((panel) => [panel.slug, panel.line]));
 
   return (
-    <main>
+    <main id="main">
       <section className="site-white">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 pb-12 pt-20 sm:pb-16 sm:pt-28">
           <Reveal>
             <p className="site-eyebrow">Work</p>
             <h1 className="site-display mt-4 text-[44px] sm:text-[64px]">Built for real <em>businesses.</em></h1>
             <p className="site-sub mt-5 max-w-[640px] text-[19px] sm:text-[21px]">
-              I build Bangla voice agents and the systems behind them, from phone calls to CRM updates. Here is the work,
-              with what each project actually changed.
+              Products I built for schools, shops, researchers and my own team, with what each one changed. The
+              Minions.AI voice agents have their own <Link href="/case-studies" className="site-link">case studies</Link>.
             </p>
           </Reveal>
         </div>

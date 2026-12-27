@@ -21,18 +21,11 @@ export function Hero() {
     <section className="site-white overflow-hidden">
       <div className="mx-auto grid max-w-[1180px] items-end gap-10 px-5 pt-12 sm:px-8 sm:pt-20 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
         <div className="pb-4 lg:pb-24">
-          <p className="hero-rise-lcp site-eyebrow">Parvej Shah &nbsp;·&nbsp; Founder, Minions.AI &nbsp;·&nbsp; Dhaka</p>
-          <h1
-            className="site-display hero-rise mt-6 text-[52px] sm:text-[80px] lg:text-[96px]"
-            style={{ "--rise-delay": "60ms" }}
-          >
+          <h1 className="site-display hero-rise-lcp text-[52px] sm:text-[80px] lg:text-[96px]">
             <Headline text={hero.headline} />
           </h1>
-          <p
-            className="site-sub hero-rise mt-7 max-w-[520px] text-[18px] sm:text-[20px]"
-            style={{ "--rise-delay": "110ms" }}
-          >
-            {hero.sub}
+          <p className="hero-rise mt-7 text-[17px] text-[#56656a] sm:text-[19px]" style={{ "--rise-delay": "110ms" }}>
+            Parvej Shah, founder of Minions.AI
           </p>
           <div className="hero-rise mt-9 flex flex-wrap items-center gap-x-7 gap-y-4" style={{ "--rise-delay": "160ms" }}>
             <Link href="/#talk" className="site-btn">
@@ -60,71 +53,43 @@ export function Hero() {
 }
 
 export function MinionsBand() {
+  const lead = proof.tiles[2];
   return (
     <section className="site-black" id="minions">
       <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
-        <div className="grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+        <div className="grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-20">
           <Reveal>
-            <p className="site-eyebrow">What I'm building</p>
-            <p className="mt-5 text-[22px] font-semibold tracking-tight text-[#fbfaf7]">
+            <p className="text-[22px] font-semibold tracking-tight text-[#fbfaf7]">
               Minions<span className="text-[#9fd6d2]">.AI</span>
             </p>
-            <p className="site-display mt-8 text-[52px] !leading-[1.02] sm:text-[88px]">
-              {minions.bigLine}
-            </p>
-            <p className="mt-6 max-w-[520px] text-[18px] leading-relaxed text-[#c9d4d5] sm:text-[20px]">{minions.tagline}</p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <a href={minions.priyaUrl} target="_blank" rel="noopener noreferrer" className="site-btn">
-                Talk to Priya
-              </a>
-              <a href={minions.url} target="_blank" rel="noopener noreferrer" className="site-link text-[16px]">
-                Visit getminions.ai
-              </a>
-            </div>
+            <h2 className="site-display mt-8 text-[52px] !leading-[1.02] sm:text-[88px]">{minions.bigLine}</h2>
+            <a href={minions.priyaUrl} target="_blank" rel="noopener noreferrer" className="site-btn mt-10">
+              Talk to Priya
+            </a>
           </Reveal>
 
-          <Reveal delay={80} className="self-end">
-            <div className="border-l border-[#2a3d43] pl-7 sm:pl-10">
-              <p className="text-[13px] uppercase tracking-[0.14em] text-[#9fb1b4]">How Priya answers the phone</p>
-              <p className="site-display mt-5 text-[34px] !leading-[1.2] sm:text-[42px]">
+          <Reveal delay={80}>
+            <figure className="border-l border-[#2a3d43] pl-7 sm:pl-10">
+              <blockquote className="site-display text-[34px] !leading-[1.2] sm:text-[42px]">
                 “Hi, I'm Priya, an AI assistant.”
-              </p>
-              <p className="mt-4 text-[16px] leading-relaxed text-[#9fb1b4]">
-                She speaks everyday Bangla with your customers. She takes orders, confirms deliveries and reminds people about payments.
-              </p>
-              <a href={minions.priyaUrl} target="_blank" rel="noopener noreferrer" className="site-link mt-5 text-[15px]">
-                Hear a real call
-              </a>
-            </div>
+              </blockquote>
+              <figcaption className="mt-4 text-[15px] text-[#9fb1b4]">Priya answers calls in Bangla.</figcaption>
+            </figure>
           </Reveal>
         </div>
 
-        <div className="site-rule mt-24 pt-10 sm:mt-28">
-          <Reveal>
-            <p className="text-[16px] text-[#9fb1b4]">
-              {proof.lead}
+        <Reveal className="site-rule mt-24 flex flex-wrap items-end justify-between gap-8 pt-10 sm:mt-28">
+          <p>
+            <span className="site-num block text-[56px] sm:text-[80px]">
+              {lead.value}
               <Note id={proof.leadNote} dark />
-            </p>
-          </Reveal>
-          <dl className="mt-8 grid grid-cols-2 gap-y-10 lg:grid-cols-4">
-            {proof.tiles.map((tile, i) => (
-              <Reveal
-                key={tile.label}
-                delay={i * 60}
-                className={`pr-4 ${i === 0 ? "" : i % 2 ? "border-l border-[#2a3d43] pl-5 lg:pl-6" : "lg:border-l lg:border-[#2a3d43] lg:pl-6"}`}
-              >
-                <dt className="sr-only">{tile.label}</dt>
-                <dd>
-                  <span className="site-num block whitespace-nowrap text-[34px] sm:text-[48px]">
-                    {tile.value}
-                    <Note id={tile.note} dark />
-                  </span>
-                  <span className="mt-3 block max-w-[220px] text-[14px] leading-snug text-[#9fb1b4]">{tile.label}</span>
-                </dd>
-              </Reveal>
-            ))}
-          </dl>
-        </div>
+            </span>
+            <span className="mt-2 block text-[16px] text-[#9fb1b4]">{lead.label} for one distributor, Oct to Dec 2026</span>
+          </p>
+          <Link href="/case-studies" className="site-link text-[16px]">
+            See the case studies
+          </Link>
+        </Reveal>
       </div>
     </section>
   );
@@ -137,16 +102,10 @@ export function Work({ projects = [] }) {
   return (
     <section className="site-white" id="work">
       <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
-        <Reveal className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:items-end">
-          <div>
-            <p className="site-eyebrow">Selected work</p>
-            <h2 className="site-display mt-4 text-[44px] sm:text-[64px]">
-              Things I've <em>shipped.</em>
-            </h2>
-          </div>
-          <p className="site-sub max-w-[520px] text-[18px] lg:justify-self-end">
-            Products I built before Minions.AI, for a coaching centre, online shops, an annotation team and a University of Dhaka research centre.
-          </p>
+        <Reveal>
+          <h2 className="site-display text-[44px] sm:text-[64px]">
+            Things I've <em>shipped.</em>
+          </h2>
         </Reveal>
 
         <ol className="mt-14 border-b border-[#ddd6cb]">
@@ -154,19 +113,14 @@ export function Work({ projects = [] }) {
             <Reveal as="li" key={row.slug} delay={i * 50} className="border-t border-[#ddd6cb]">
               <Link
                 href={`/projects/${row.slug}`}
-                className="group grid gap-5 py-8 sm:grid-cols-[56px_1fr_260px] sm:gap-8 sm:py-10"
+                className="group grid items-center gap-5 py-6 sm:grid-cols-[56px_1fr_220px] sm:gap-8 sm:py-8"
               >
-                <span className="site-num text-[20px] text-[#56656a] sm:pt-4">{String(i + 1).padStart(2, "0")}</span>
+                <span className="site-num text-[20px] text-[#56656a]">{String(i + 1).padStart(2, "0")}</span>
                 <span className="block">
                   <span className="site-display block text-[34px] transition-colors group-hover:text-[var(--site-accent)] sm:text-[44px]">
                     {row.name}
                   </span>
-                  <span className="mt-2 block max-w-[560px] text-[16px] leading-relaxed text-[#56656a] sm:text-[17px]">
-                    {row.line}
-                  </span>
-                  {row.outcome ? (
-                    <span className="mt-3 block text-[14px] font-medium text-[var(--site-accent)]">{row.outcome}</span>
-                  ) : null}
+                  <span className="mt-2 block text-[15px] text-[#56656a]">{row.kind}</span>
                 </span>
                 {row.image ? (
                   <span className="relative block aspect-[16/10] overflow-hidden rounded-[10px] border border-[#ddd6cb] bg-[#f3efe8]">
@@ -174,7 +128,7 @@ export function Work({ projects = [] }) {
                       src={row.image}
                       alt={`${row.name} screenshot`}
                       fill
-                      sizes="(max-width: 640px) 100vw, 260px"
+                      sizes="(max-width: 640px) 100vw, 220px"
                       className="object-cover object-left-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
                   </span>

@@ -13,10 +13,14 @@ import { getSection } from "@/lib/data/public";
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" });
 
+// Only the production deployment may be indexed. Vercel previews and local
+// builds send noindex, and robots.txt blocks them too (app/robots.js).
+const isProduction = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
+
 const defaultSeo = {
-  title: "Parvej Shah, Founder of Minions.AI",
+  title: "Parvej Shah, founder of Minions.AI | Bangla AI voice agents",
   description:
-    "Founder at Minions.AI. Building AI voice agents to give businesses more time, better opportunities and the freedom to grow.",
+    "Parvej Shah is the founder of Minions.AI, which builds AI voice agents that make and answer calls in Bangla. Case studies, work and writing from Dhaka, Bangladesh.",
   ogImage: "/og.jpg",
   siteUrl: "https://parvejshah.com",
 };
@@ -29,10 +33,10 @@ export async function generateMetadata() {
 
   return {
     metadataBase: new URL(seo.siteUrl),
-    title: seo.title,
+    title: { default: seo.title, template: "%s" },
     description: seo.description,
     authors: [{ name: "Parvej Shah Labib" }],
-    robots: { index: true, follow: true },
+    robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
     alternates: { canonical: "/" },
     openGraph: {
       type: "website",
@@ -41,7 +45,7 @@ export async function generateMetadata() {
       description: seo.description,
       images: [{ url: seo.ogImage, width: 1200, height: 630, alt: seo.title }],
       locale: "en_US",
-      siteName: "Parvej Shah — Portfolio",
+      siteName: "Parvej Shah",
     },
     twitter: {
       card: "summary_large_image",
@@ -75,46 +79,20 @@ export default async function RootLayout({ children }) {
     },
     email: "parvejshahlabib007@gmail.com",
     knowsAbout: [
-      "Software Engineering",
-      "AI Systems Development",
-      "Voice AI Pipelines",
-      "Real-Time Telephony",
-      "WebRTC",
-      "SIP Protocol",
-      "Retell AI Voice Agents",
-      "LLM Orchestration",
-      "n8n Workflow Automation",
-      "Full-Stack Web Development",
-      "React",
+      "AI voice agents",
+      "Bangla voice AI",
+      "Outbound lead qualification calls",
+      "Conversational AI for sales",
+      "Telephony and real-time speech",
+      "Software engineering",
       "Next.js",
-      "React Server Components",
-      "Node.js",
       "TypeScript",
-      "JavaScript",
       "PostgreSQL",
-      "Prisma ORM",
-      "Supabase",
-      "Redis",
-      "BullMQ",
-      "WebSockets",
-      "Payment Webhook Engineering",
-      "bKash Payment Integration",
-      "Nagad Payment Integration",
-      "Idempotent Webhook Design",
-      "Installable PWA",
-      "Workbox Service Workers",
-      "Cloudflare R2",
-      "Vercel Edge Network",
-      "Docker",
-      "Competitive Programming Platforms",
-      "EdTech Systems",
-      "Server-Side Rendering",
-      "Generative Engine Optimization",
-      "Technical SEO",
-      "University of Dhaka",
-      "CoderVai",
-      "Bangladesh",
     ],
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Institute of Information Technology, University of Dhaka",
+    },
     sameAs: [
       "https://github.com/parvej-shah",
       "https://www.linkedin.com/in/parvej-shah",
@@ -139,68 +117,14 @@ export default async function RootLayout({ children }) {
     },
   };
 
-  const serviceJsonLd = {
+  const organizationJsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "Parvej Shah — Engineering Services",
-    description:
-      "Software engineering services specialising in AI voice pipelines, production-grade full-stack systems, Next.js/TypeScript platforms, payment webhook infrastructure, and installable PWAs.",
-    url: seo.siteUrl,
-    provider: {
-      "@type": "Person",
-      name: "Parvej Shah",
-    },
-    areaServed: "Worldwide",
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Engineering Services",
-      itemListElement: [
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Voice Pipeline Engineering" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Full-Stack Next.js Platform Development" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Payment Webhook & Infrastructure Engineering" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Installable PWA Development" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "LLM & Multi-Agent System Architecture" } },
-      ],
-    },
-  };
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Who is Parvej Shah?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Parvej Shah is the founder of Minions.AI, where he builds AI voice agents for businesses in Bangla and English. He is a software engineer who works on both the product and the voice infrastructure behind it.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is Parvej Shah known for technically?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Parvej Shah is known for building production voice AI agents on Retell AI and n8n workflow automation, with real-time calendar and CRM booking integrations and sub-100ms cached availability lookups; designing automated multi-stage content pipelines with built-in claims-verification gates; and building idempotent payment webhook systems for bKash and Nagad at production scale.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Where is Parvej Shah based?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Parvej Shah is based in Dhaka, Bangladesh, and works with businesses in Bangladesh and abroad.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What companies has Parvej Shah worked with?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Parvej Shah has worked on production systems for CoderVai (competitive programming LMS), Minions.AI (AI voice telephony), GenMorphics AI (enterprise workforce management), MathPro Academy (EdTech platform), SellerVai (conversational commerce), and Badhan Blood Network (emergency donor PWA).",
-        },
-      },
-    ],
+    "@type": "Organization",
+    name: "Minions.AI",
+    url: "https://www.getminions.ai",
+    description: "AI voice agents that answer and make calls in Bangla, for businesses in Bangladesh and abroad.",
+    founder: { "@type": "Person", name: "Parvej Shah", url: seo.siteUrl },
+    areaServed: ["Bangladesh", "United Arab Emirates"],
   };
 
   return (
@@ -222,20 +146,19 @@ export default async function RootLayout({ children }) {
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <link
           rel="alternate"
           type="application/rss+xml"
-          title="Parvej Shah — Engineering & Architecture Blog"
+          title="Parvej Shah, writing"
           href="/rss.xml"
         />
       </head>
       <body>
+        <a href="#main" className="sr-only z-[100] rounded-[8px] bg-[#12242a] px-4 py-2 text-[#fbfaf7] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+          Skip to content
+        </a>
         <RevealProvider />
         <SiteNav />
         {children}
