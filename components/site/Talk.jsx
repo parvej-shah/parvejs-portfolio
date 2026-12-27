@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 import { person, talk } from "@/lib/site/content";
 
 const field =
-  "w-full rounded-xl border border-[#d2d2d7] bg-white px-4 py-3 text-[17px] text-[#1d1d1f] placeholder:text-[#86868b] outline-none transition-colors focus:border-[var(--site-accent)] focus:ring-4 focus:ring-[var(--site-accent)]/15 disabled:opacity-60";
+  "w-full rounded-xl border border-[#d2d2d7] bg-[#ffffff] px-4 py-3 text-[17px] text-[#1d1d1f] placeholder:text-[#86868b] outline-none transition-colors focus:border-[var(--site-accent)] focus:ring-4 focus:ring-[var(--site-accent)]/15 disabled:opacity-60";
 
 export default function Talk() {
   const calLink = process.env.NEXT_PUBLIC_CAL_LINK || "parvejshah/15min";

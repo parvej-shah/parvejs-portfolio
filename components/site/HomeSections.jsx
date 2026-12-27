@@ -105,17 +105,20 @@ export function Work({ projects = [] }) {
   return (
     <section id="work">
       <div className="site-white">
-        <div className="mx-auto max-w-[1024px] px-5 pb-4 pt-24 text-center sm:pt-32">
+        <div className="mx-auto max-w-[1024px] px-5 pb-20 pt-24 text-center sm:pb-24 sm:pt-32">
           <Reveal>
             <p className="site-eyebrow">Selected work</p>
             <h2 className="site-display mt-3 text-[40px] sm:text-[56px]">Built for real businesses.</h2>
+            <Link href="/projects" className="site-link mt-5 text-[19px]">
+              See all work
+            </Link>
           </Reveal>
         </div>
       </div>
       {panels.map((panel, i) => {
         const project = bySlug.get(panel.slug);
-        const tone = i % 2 === 0 ? "white" : "gray";
-        const image = panel.image || project?.gallery?.[0]?.url;
+        const tone = i % 2 === 0 ? "gray" : "white";
+        const image = panel.image;
         return (
           <Panel key={panel.slug} tone={tone} inner="!py-20 sm:!py-24">
             <Reveal className="text-center">
@@ -134,7 +137,7 @@ export function Work({ projects = [] }) {
             </Reveal>
             {image ? (
               <Reveal delay={80} className="mx-auto mt-12 max-w-[880px]">
-                <div className="overflow-hidden rounded-[22px] border border-black/[0.06] bg-white shadow-[0_30px_60px_-40px_rgba(0,0,0,0.3)]">
+                <div className="overflow-hidden rounded-[22px] border border-black/[0.06] bg-[#ffffff] shadow-[0_30px_60px_-40px_rgba(0,0,0,0.3)]">
                   <div className="flex h-7 items-center gap-1.5 border-b border-black/[0.06] bg-[#fbfbfd] px-3.5">
                     <span className="size-2.5 rounded-full bg-[#d2d2d7]" />
                     <span className="size-2.5 rounded-full bg-[#d2d2d7]" />
@@ -158,13 +161,6 @@ export function Work({ projects = [] }) {
           </Panel>
         );
       })}
-      <div className={workPanels.length % 2 === 0 ? "site-white" : "site-gray"}>
-        <div className="mx-auto max-w-[1024px] px-5 pb-20 text-center">
-          <Link href="/projects" className="site-link text-[19px]">
-            See all work
-          </Link>
-        </div>
-      </div>
     </section>
   );
 }
@@ -174,7 +170,7 @@ export function AboutShort() {
     <Panel tone="gray" id="about">
       <div className="grid items-center gap-12 md:grid-cols-[0.9fr_1.1fr]">
         <Reveal className="mx-auto w-full max-w-[360px]">
-          <div className="overflow-hidden rounded-[28px] bg-white">
+          <div className="overflow-hidden rounded-[28px] bg-[#ffffff]">
             <Image
               src={portrait}
               alt="Parvej Shah"

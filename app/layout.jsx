@@ -21,7 +21,9 @@ const defaultSeo = {
 
 export async function generateMetadata() {
   const seoSection = await getSection("seo");
-  const seo = { ...defaultSeo, ...seoSection };
+  // Title and description follow the LinkedIn positioning in code until the
+  // CMS "seo" section is updated; siteUrl and ogImage still come from the CMS.
+  const seo = { ...defaultSeo, ...seoSection, title: defaultSeo.title, description: defaultSeo.description };
 
   return {
     metadataBase: new URL(seo.siteUrl),

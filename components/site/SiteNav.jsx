@@ -14,7 +14,7 @@ export default function SiteNav() {
   if (pathname?.startsWith("/admin")) return null;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/[0.06] bg-white/80 backdrop-blur-xl backdrop-saturate-150">
+    <header className="sticky top-0 z-50 border-b border-black/[0.06] bg-[#ffffff]/80 backdrop-blur-xl backdrop-saturate-150">
       <nav className="mx-auto flex h-12 max-w-[1024px] items-center justify-between px-5 text-[13px] text-[#1d1d1f]">
         <Link href="/" className="text-[15px] font-semibold tracking-tight" aria-label="Parvej Shah, home">
           Parvej Shah
@@ -35,7 +35,7 @@ export default function SiteNav() {
           })}
           <Link
             href="/#talk"
-            className="rounded-full bg-[var(--site-accent)] px-3.5 py-1 text-[13px] text-white transition-colors hover:bg-[var(--site-accent-dark)]"
+            className="rounded-full bg-[var(--site-accent)] px-3.5 py-1 text-[13px] text-[#ffffff] transition-colors hover:bg-[var(--site-accent-dark)]"
           >
             Book a call
           </Link>
@@ -60,7 +60,7 @@ export default function SiteNav() {
       </nav>
 
       {open ? (
-        <div className="border-t border-black/[0.06] bg-white px-5 pb-8 pt-4 sm:hidden">
+        <div className="border-t border-black/[0.06] bg-[#ffffff] px-5 pb-8 pt-4 sm:hidden">
           <ul className="space-y-1">
             {nav.map((item) => (
               <li key={item.href}>

@@ -396,7 +396,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <h2 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f] sm:text-[32px]">Built with</h2>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {project.techStack.map((item) => (
-                  <li key={item} className="rounded-full bg-white px-3.5 py-1.5 text-[14px] text-[#1d1d1f]">
+                  <li key={item} className="rounded-full bg-[#ffffff] px-3.5 py-1.5 text-[14px] text-[#1d1d1f]">
                     {item}
                   </li>
                 ))}

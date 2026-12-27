@@ -16,7 +16,7 @@ export default function Voices({ items = [] }) {
       <div className="mx-auto max-w-[1024px] px-5 py-24 sm:py-32">
         <Reveal className="text-center">
           <p className="site-eyebrow">What people say</p>
-          <blockquote className="site-display mx-auto mt-6 max-w-[860px] text-[26px] sm:text-[36px]">
+          <blockquote className="site-display mx-auto mt-6 max-w-[820px] text-[22px] !leading-[1.3] sm:text-[30px]">
             “{lead.quote}”
           </blockquote>
           <p className="mt-6 text-[17px] text-[#1d1d1f]">{lead.name}</p>
@@ -48,15 +48,15 @@ export default function Voices({ items = [] }) {
                   className="object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                <span className="absolute bottom-6 left-6 flex items-center gap-3 text-left text-white">
-                  <span className="flex size-12 items-center justify-center rounded-full bg-white/90 text-[#1d1d1f] transition-transform duration-300 group-hover:scale-105">
+                <span className="absolute bottom-6 left-6 flex items-center gap-3 text-left text-[#ffffff]">
+                  <span className="flex size-12 items-center justify-center rounded-full bg-[#ffffff]/90 text-[#1d1d1f] transition-transform duration-300 group-hover:scale-105">
                     <svg viewBox="0 0 24 24" className="ml-0.5 size-5 fill-current" aria-hidden="true">
                       <path d="M8 5v14l11-7z" />
                     </svg>
                   </span>
                   <span className="leading-tight">
                     <span className="block text-[17px] font-semibold">Watch the review</span>
-                    <span className="block text-[13px] text-white/80">2:07 · English subtitles</span>
+                    <span className="block text-[13px] text-[#ffffff]/80">2:07 · English subtitles</span>
                   </span>
                 </span>
               </button>

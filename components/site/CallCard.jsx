@@ -6,10 +6,10 @@ export default function CallCard() {
   return (
     <div className="mx-auto w-full max-w-[380px]" aria-hidden="true">
       <div className="rounded-[36px] bg-[#f5f5f7] p-3 shadow-[0_40px_80px_-48px_rgba(0,0,0,0.35)]">
-        <div className="rounded-[28px] bg-white p-5">
+        <div className="rounded-[28px] bg-[#ffffff] p-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="flex size-10 items-center justify-center rounded-full bg-[var(--site-accent)] text-[15px] font-semibold text-white">
+              <span className="flex size-10 items-center justify-center rounded-full bg-[var(--site-accent)] text-[15px] font-semibold text-[#ffffff]">
                 P
               </span>
               <div className="leading-tight">
@@ -27,7 +27,7 @@ export default function CallCard() {
             <p className="max-w-[85%] rounded-2xl rounded-tl-md bg-[#f5f5f7] px-3.5 py-2.5 text-[#1d1d1f]">
               জি, আমি প্রিয়া, একটা এআই অ্যাসিস্ট্যান্ট।
             </p>
-            <p className="ml-auto max-w-[80%] rounded-2xl rounded-tr-md bg-[var(--site-accent)] px-3.5 py-2.5 text-white">
+            <p className="ml-auto max-w-[80%] rounded-2xl rounded-tr-md bg-[var(--site-accent)] px-3.5 py-2.5 text-[#ffffff]">
               Is my order out for delivery?
             </p>
             <p className="max-w-[85%] rounded-2xl rounded-tl-md bg-[#f5f5f7] px-3.5 py-2.5 text-[#1d1d1f]">
