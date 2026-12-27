@@ -2,19 +2,19 @@ import "./globals.css";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import AppNavbar from "../components/AppNavbar";
-import Footer from "../components/Footer";
+import SiteNav from "../components/site/SiteNav";
+import SiteFooter from "../components/site/SiteFooter";
 import RevealProvider from "../components/RevealProvider";
-import { Geist } from "next/font/google";
+import { Inter } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { getSection } from "@/lib/data/public";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 const defaultSeo = {
-  title: "Parvej Shah — Software Engineer & AI Systems Developer",
+  title: "Parvej Shah, Founder of Minions.AI",
   description:
-    "Software Engineer & AI Systems Developer. I build production AI voice pipelines, reliable payment webhook infrastructure, and full-stack systems in Next.js and TypeScript, including real-time telephony and automated workflow orchestration.",
+    "Founder at Minions.AI. Building AI voice agents to give businesses more time, better opportunities and the freedom to grow.",
   ogImage: "/og.jpg",
   siteUrl: "https://parvejshah.com",
 };
@@ -59,15 +59,15 @@ export default async function RootLayout({ children }) {
     alternateName: ["Parvej Shah Labib", "Parvej Shah Shah Labib"],
     url: seo.siteUrl,
     image: new URL("/og.jpg", seo.siteUrl).toString(),
-    jobTitle: "Software Engineer & AI Systems Developer",
+    jobTitle: "Founder, Minions.AI",
     worksFor: {
       "@type": "Organization",
-      name: "CoderVai",
-      url: "https://www.codervai.com",
+      name: "Minions.AI",
+      url: "https://www.getminions.ai",
     },
     workLocation: {
       "@type": "Place",
-      name: "Worldwide · Remote",
+      name: "Dhaka, Bangladesh",
     },
     email: "parvejshahlabib007@gmail.com",
     knowsAbout: [
@@ -126,7 +126,7 @@ export default async function RootLayout({ children }) {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Parvej Shah — Software Engineer & AI Systems Developer",
+    name: "Parvej Shah, Founder of Minions.AI",
     url: seo.siteUrl,
     description: seo.description,
     author: {
@@ -169,7 +169,7 @@ export default async function RootLayout({ children }) {
         name: "Who is Parvej Shah?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Parvej Shah is a Software Engineer & AI Systems Developer. He builds production AI voice pipelines, reliable full-stack systems, and real-time infrastructure, currently working with CoderVai.",
+          text: "Parvej Shah is the founder of Minions.AI, where he builds AI voice agents for businesses in Bangla and English. He is a software engineer who works on both the product and the voice infrastructure behind it.",
         },
       },
       {
@@ -182,10 +182,10 @@ export default async function RootLayout({ children }) {
       },
       {
         "@type": "Question",
-        name: "Where is Parvej Shah based and is he available for remote work?",
+        name: "Where is Parvej Shah based?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Parvej Shah works remotely with clients worldwide across US, European, and global timezones. He is available for remote engineering contracts and collaborations.",
+          text: "Parvej Shah is based in Dhaka, Bangladesh, and works with businesses in Bangladesh and abroad.",
         },
       },
       {
@@ -202,29 +202,12 @@ export default async function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={cn("font-sans", geist.variable)}
+      className={cn("font-sans", inter.variable)}
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var theme = localStorage.getItem('theme') || 'dark';
-                  document.documentElement.setAttribute('data-theme', theme);
-                  if (theme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                  }
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -250,9 +233,9 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <RevealProvider />
-        <AppNavbar />
+        <SiteNav />
         {children}
-        <Footer />
+        <SiteFooter />
         <Script
           strategy="lazyOnload"
           src="https://www.googletagmanager.com/gtag/js?id=G-D6W1SP6Y6H"

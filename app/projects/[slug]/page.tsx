@@ -1,26 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
-import {
-  ArrowUpRight,
-  Code2,
-  CircleHelp,
-  Compass,
-  Hammer,
-  Trophy,
-  Sparkles,
-  Briefcase,
-  UserRound,
-  CalendarClock,
-  Layers,
-} from "lucide-react";
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ProjectGallery from "@/components/ProjectGallery";
-import { buttonVariants } from "@/components/ui/button";
 import { getProjectBySlug, getPublishedProjects, getSection } from "@/lib/data/public";
 import { getReadingStats, markdownRemarkPlugins } from "@/lib/markdown";
 import Mermaid from "@/components/Mermaid";
-import { cn } from "@/lib/utils";
+import { workPanels } from "@/lib/site/content";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -53,16 +40,16 @@ const projectMetaDescriptionMap: Record<string, string> = {
   "codervai-cp":
     "Competitive programming platform for 4,000+ students: atomic PostgreSQL streak upserts, admin-triggered chapter publishing, and CDN video walkthroughs.",
   "minions-ai":
-    "AI voice receptionist for trade contractors: real EspoCRM + Calendar booking, a 5-minute availability cache, and a multi-slot intake that shortened average calls.",
+    "AI voice booking agent: real EspoCRM and Calendar booking, a 5-minute availability cache, and a multi-slot intake that shortened average calls.",
   "minions-content-engine":
-    "Automated content pipeline for trade contractors: a 4-stage Qwen workflow gated by a claims-checker that blocks fabricated customer-result claims before publish.",
+    "Automated content pipeline: a 4-stage Qwen workflow gated by a claims-checker that blocks unsourced and fabricated customer-result claims before publish.",
 };
 
 const caseStudySections = [
-  { key: "problem", label: "Problem", step: "01", icon: CircleHelp },
-  { key: "approach", label: "Approach", step: "02", icon: Compass },
-  { key: "solution", label: "Solution", step: "03", icon: Hammer },
-  { key: "results", label: "Results", step: "04", icon: Trophy },
+  { key: "problem", label: "The problem" },
+  { key: "approach", label: "The approach" },
+  { key: "solution", label: "What we built" },
+  { key: "results", label: "What changed" },
 ] as const;
 
 const projectKeywordsMap: Record<string, string[]> = {
@@ -207,16 +194,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   if (!project) notFound();
 
-  const metaItems = [
-    { label: "Client", value: project.client || "Independent product", icon: Briefcase },
-    { label: "Role", value: project.role || "Full-stack development", icon: UserRound },
-    { label: "Timeline", value: project.timeline || "Ongoing", icon: CalendarClock },
-    {
-      label: "Stack",
-      value: project.techStack.length > 0 ? `${project.techStack.length} technologies` : "Modern web",
-      icon: Layers,
-    },
-  ];
+  const panel = workPanels.find((item) => item.slug === project.slug);
+  const intro = panel?.line || project.summary;
 
   const seo = await getSection("seo");
   const siteUrl = seo?.siteUrl || defaultSiteUrl;
@@ -248,7 +227,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     author: {
       "@type": "Person",
       name: "Parvej Shah",
-      jobTitle: "Software Engineer & AI Systems Developer",
+      jobTitle: "Founder, Minions.AI",
       url: siteUrl,
       alumniOf: {
         "@type": "CollegeOrUniversity",
@@ -256,7 +235,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       },
       worksFor: {
         "@type": "Organization",
-        name: "CoderVai",
+        name: "Minions.AI",
       },
       sameAs: [
         "https://github.com/parvej-shah",
@@ -296,8 +275,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     ],
   };
 
+  const meta = [
+    { label: "Client", value: project.client || "Independent product" },
+    { label: "Role", value: project.role || "Full-stack development" },
+    { label: "Timeline", value: project.timeline || "Ongoing" },
+  ];
+
   return (
-    <main className="border-b border-line">
+    <main>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
@@ -306,219 +291,132 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <section className="relative overflow-hidden border-b border-line py-16 lg:py-24">
-        {/* Ambient brand glow to fill the negative space behind the header */}
-        <div
-          className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-brand/10 blur-[120px]"
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-brand/5 blur-[100px]"
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-7xl px-5">
-          <div className="grid gap-10 lg:grid-cols-[1fr_0.92fr] lg:items-stretch">
-            <Reveal className="flex flex-col">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="eyebrow">Case Study</span>
-                {project.featured ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
-                    <Sparkles className="size-3" />
-                    Featured
-                  </span>
-                ) : null}
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-ink-2/70 px-3 py-1 text-xs font-medium text-muted-foreground">
-                  <CalendarClock className="size-3" />
-                  Last updated: {new Date(project.updatedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
-                </span>
-              </div>
-              <h1 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
-                {project.title}
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-                {project.summary}
-              </p>
 
-              {project.techStack.length > 0 ? (
-                <div className="mt-7 flex flex-wrap gap-2">
-                  {project.techStack.slice(0, 8).map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full border border-line bg-ink-2/70 px-3 py-1 text-xs text-muted-foreground"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
+      <section className="site-white">
+        <div className="mx-auto max-w-[1024px] px-5 pb-16 pt-16 text-center sm:pb-20 sm:pt-24">
+          <Reveal>
+            <Link href="/projects" className="site-eyebrow hover:text-[#1d1d1f]">
+              Work
+            </Link>
+            <h1 className="site-display mx-auto mt-4 max-w-[860px] text-[44px] sm:text-[64px]">{project.title}</h1>
+            <p className="site-sub mx-auto mt-5 max-w-[680px] text-[19px] sm:text-[24px]">{intro}</p>
+            <div className="mt-7 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[17px]">
+              {project.liveUrl ? (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="site-link">
+                  Visit the live site
+                </a>
               ) : null}
-
-              {project.liveUrl || project.githubUrl ? (
-                <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={cn(
-                        buttonVariants(),
-                        "h-10 rounded-full bg-brand px-4 text-sm font-semibold text-[#05140b] hover:bg-brand-dark"
-                      )}
-                    >
-                      Live site
-                      <ArrowUpRight className="size-4" />
-                    </a>
-                  ) : null}
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={cn(
-                        buttonVariants(),
-                        "h-10 rounded-full border border-line bg-transparent px-4 text-sm font-semibold text-white hover:border-brand/50"
-                      )}
-                    >
-                      <Code2 className="size-4" />
-                      Source
-                    </a>
-                  ) : null}
-                </div>
+              {project.githubUrl ? (
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="site-link">
+                  {project.githubUrl.includes("github.com") ? "View the source" : "View the listing"}
+                </a>
               ) : null}
-            </Reveal>
-
-            <Reveal delay={90} className="flex flex-col justify-center">
-              <dl className="grid gap-px overflow-hidden rounded-[1.6rem] border border-line bg-line sm:grid-cols-2">
-                {metaItems.map(({ label, value, icon: Icon }) => (
-                  <div
-                    key={label}
-                    className="flex flex-col gap-3 bg-ink-3 p-6 transition-colors duration-300 hover:bg-ink-2"
-                  >
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                      <Icon className="size-4 text-brand" />
-                      <dt className="text-xs uppercase tracking-[0.18em]">{label}</dt>
-                    </div>
-                    <dd className="text-base font-medium leading-6 text-white">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
+      {project.outcome ? (
+        <section className="site-gray">
+          <div className="mx-auto max-w-[880px] px-5 py-20 text-center sm:py-24">
+            <Reveal>
+              <p className="site-eyebrow">Outcome</p>
+              <p className="site-display mt-4 text-[32px] sm:text-[44px]">{project.outcome}</p>
+              {project.outcomeContext ? (
+                <p className="mx-auto mt-5 max-w-[620px] text-[17px] leading-relaxed text-[#6e6e73]">
+                  {project.outcomeContext}
+                </p>
+              ) : null}
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
+
       {project.gallery.length > 0 ? (
-        <section className="border-b border-line py-14 lg:py-20">
-          <Reveal className="mx-auto mb-8 flex max-w-7xl flex-wrap items-end justify-between gap-4 px-5">
-            <div>
-              <span className="eyebrow">Gallery</span>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                A closer look
-              </h2>
-            </div>
-            <span className="text-sm text-muted-foreground">
-              {project.gallery.length} {project.gallery.length === 1 ? "shot" : "shots"} · click to expand
-            </span>
-          </Reveal>
+        <section className="site-white py-16 sm:py-20">
           <ProjectGallery assets={project.gallery} projectTitle={project.title} />
         </section>
       ) : null}
 
-      <section className="py-20 lg:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.72fr_1.28fr]">
-          <Reveal className="space-y-6">
-            <div className="card-surface p-6">
-              <span className="eyebrow mb-5">Stack</span>
-              <div className="flex flex-wrap gap-2">
-                {project.techStack.map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-line bg-ink-2 px-3 py-1 text-xs text-muted-foreground"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-            {project.keyFeatures.length > 0 ? (
-              <div className="card-surface p-6">
-                <span className="eyebrow mb-5">Key Features</span>
-                <ul className="space-y-2.5">
-                  {project.keyFeatures.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm leading-6 text-muted-foreground">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-            <div className="card-surface p-6">
-              <span className="eyebrow mb-5">Working Together</span>
-              <p className="text-sm leading-7 text-muted-foreground">
-                Need a similar delivery process for your product? I can help shape the scope and
-                ship the implementation end to end.
-              </p>
-              <a
-                href="/#contact"
-                className={cn(
-                  buttonVariants(),
-                  "mt-6 h-11 w-fit rounded-full bg-brand px-5 text-sm font-semibold text-[#05140b] hover:bg-brand-dark"
-                )}
-              >
-                Start a project
-                <ArrowUpRight className="size-4" />
-              </a>
-            </div>
+      <section className="site-gray">
+        <div className="mx-auto max-w-[720px] px-5 py-20 sm:py-28">
+          <Reveal>
+            <dl className="grid gap-6 border-b border-[#d2d2d7] pb-10 sm:grid-cols-3">
+              {meta.map((item) => (
+                <div key={item.label}>
+                  <dt className="text-[13px] text-[#6e6e73]">{item.label}</dt>
+                  <dd className="mt-1 text-[17px] font-medium leading-snug text-[#1d1d1f]">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
 
-          <div className="relative space-y-10">
-            <div
-              className="absolute left-6 top-2 bottom-2 hidden w-px bg-gradient-to-b from-brand/50 via-line to-transparent sm:block"
-              aria-hidden
-            />
-            {caseStudySections.map((section, index) => {
-              const value = project[section.key];
-
-              if (!value) return null;
-              const Icon = section.icon;
-
-              return (
-                <Reveal
-                  key={section.key}
-                  delay={index * 70}
-                  className="relative card-surface p-7 sm:ml-16 sm:p-8"
-                >
-                  <div className="absolute -left-16 top-7 hidden size-12 items-center justify-center rounded-full border border-line bg-ink-2 sm:flex">
-                    <Icon className="size-5 text-brand" />
-                  </div>
-                  <div className="mb-5 flex items-center gap-3">
-                    <span className="font-mono text-xs text-muted-foreground/70">{section.step}</span>
-                    <span className="eyebrow">{section.label}</span>
-                  </div>
-                  <div className="prose-portfolio">
-                    <ReactMarkdown 
-                      remarkPlugins={markdownRemarkPlugins}
-                      components={{
-                        code(props: any) {
-                          const { children, className, node, ...rest } = props;
-                          const match = /language-(\w+)/.exec(className || "");
-                          if (match && match[1] === "mermaid") {
-                            return <Mermaid chart={String(children).replace(/\n$/, "")} />;
-                          }
-                          return <code {...rest} className={className}>{children}</code>;
+          {caseStudySections.map((section) => {
+            const value = project[section.key];
+            if (!value) return null;
+            return (
+              <Reveal key={section.key} className="mt-14">
+                <h2 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f] sm:text-[32px]">{section.label}</h2>
+                <div className="prose-portfolio mt-5">
+                  <ReactMarkdown
+                    remarkPlugins={markdownRemarkPlugins}
+                    components={{
+                      code(props: any) {
+                        const { children, className, node, ...rest } = props;
+                        const match = /language-(\w+)/.exec(className || "");
+                        if (match && match[1] === "mermaid") {
+                          return <Mermaid chart={String(children).replace(/\n$/, "")} />;
                         }
-                      }}
-                    >
-                      {value}
-                    </ReactMarkdown>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
+                        return <code {...rest} className={className}>{children}</code>;
+                      },
+                    }}
+                  >
+                    {value}
+                  </ReactMarkdown>
+                </div>
+              </Reveal>
+            );
+          })}
+
+          {project.keyFeatures.length > 0 ? (
+            <Reveal className="mt-14">
+              <h2 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f] sm:text-[32px]">Key features</h2>
+              <ul className="mt-5 space-y-4">
+                {project.keyFeatures.map((item) => (
+                  <li key={item} className="border-l-2 border-[var(--site-accent)] pl-4 text-[17px] leading-relaxed text-[#3a3a3c]">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ) : null}
+
+          {project.techStack.length > 0 ? (
+            <Reveal className="mt-14">
+              <h2 className="text-[28px] font-semibold tracking-tight text-[#1d1d1f] sm:text-[32px]">Built with</h2>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {project.techStack.map((item) => (
+                  <li key={item} className="rounded-full bg-white px-3.5 py-1.5 text-[14px] text-[#1d1d1f]">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="site-white">
+        <div className="mx-auto max-w-[720px] px-5 py-24 text-center">
+          <Reveal>
+            <h2 className="site-display text-[36px] sm:text-[48px]">Want something like this?</h2>
+            <div className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[17px]">
+              <Link href="/#talk" className="site-btn">Book a call</Link>
+              <Link href="/projects" className="site-link">See all work</Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </main>
   );
 }
-

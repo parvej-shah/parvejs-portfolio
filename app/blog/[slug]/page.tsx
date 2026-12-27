@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
-import { ArrowUpRight, CalendarDays, Clock } from "lucide-react";
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import MarkdownExcerpt from "@/components/MarkdownExcerpt";
 import { getPostBySlug, getPublishedPosts, getSection } from "@/lib/data/public";
 import { getReadingStats, markdownRemarkPlugins } from "@/lib/markdown";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import Mermaid from "@/components/Mermaid";
 
 export const dynamic = "force-dynamic";
@@ -271,7 +269,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
     author: {
       "@type": "Person",
       name: "Parvej Shah",
-      jobTitle: "Software Engineer & AI Systems Developer",
+      jobTitle: "Founder, Minions.AI",
       url: siteUrl,
       alumniOf: {
         "@type": "CollegeOrUniversity",
@@ -279,7 +277,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
       },
       worksFor: {
         "@type": "Organization",
-        name: "CoderVai",
+        name: "Minions.AI",
       },
       sameAs: [
         "https://github.com/parvej-shah",
@@ -328,7 +326,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
   };
 
   return (
-    <main className="border-b border-line">
+    <main>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -338,53 +336,31 @@ export default async function BlogDetailPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      {/* Editorial hero: ambient brand glow behind the title, with a byline row.
-          When there's no cover image the glow itself carries the header. */}
-      <section className="relative overflow-hidden border-b border-line py-12 lg:py-14">
-        <div
-          className="pointer-events-none absolute -top-40 left-1/2 h-[34rem] w-[52rem] -translate-x-1/2 rounded-full bg-brand/10 blur-[130px]"
-          aria-hidden
-        />
-        <div className="relative mx-auto max-w-5xl px-5">
-          <Reveal delay={70}>
-            <span className="eyebrow mb-4 block">Article</span>
-            <h1 className="max-w-4xl text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
-              {post.title}
-            </h1>
-            <MarkdownExcerpt className="mt-5 max-w-4xl text-lg leading-8 sm:text-xl">
+      <section className="site-white">
+        <div className="mx-auto max-w-[760px] px-5 pb-12 pt-16 sm:pt-24">
+          <Reveal>
+            <Link href="/blog" className="site-eyebrow hover:text-[#1d1d1f]">
+              Writing
+            </Link>
+            <h1 className="site-display mt-4 text-[38px] sm:text-[56px]">{post.title}</h1>
+            <MarkdownExcerpt className="site-sub mt-5 text-[19px] leading-relaxed sm:text-[21px]">
               {post.excerpt}
             </MarkdownExcerpt>
-
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-5">
-              <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-full border border-brand/30 bg-brand/10 font-mono text-sm font-bold text-brand">
-                  PS
-                </span>
-                <span className="text-sm font-semibold text-white">Parvej Shah</span>
-              </div>
-              <span className="hidden h-4 w-px bg-line sm:block" aria-hidden />
-              <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                <CalendarDays className="size-4 text-brand/70" />
-                {formatDate(post.publishedAt)}
-              </span>
-              {post.updatedAt && post.updatedAt.getTime() > (post.publishedAt?.getTime() || 0) + 86400000 ? (
-                <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                  · Last updated: {formatDate(post.updatedAt)}
-                </span>
-              ) : null}
-              <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                <Clock className="size-4 text-brand/70" />
-                {stats.text}
-              </span>
-            </div>
+            <p className="mt-6 text-[15px] text-[#6e6e73]">
+              Parvej Shah · {formatDate(post.publishedAt)}
+              {post.updatedAt && post.updatedAt.getTime() > (post.publishedAt?.getTime() || 0) + 86400000
+                ? ` · Updated ${formatDate(post.updatedAt)}`
+                : ""}
+              {` · ${stats.text}`}
+            </p>
           </Reveal>
         </div>
       </section>
 
       {post.coverImage ? (
-        <section className="border-b border-line py-12 lg:py-16">
-          <div className="mx-auto max-w-6xl px-5">
-            <Reveal className="relative aspect-[16/9] overflow-hidden rounded-[1.8rem] border border-line bg-[#fff8f0]">
+        <section className="site-white pb-12">
+          <div className="mx-auto max-w-[1024px] px-5">
+            <Reveal className="relative aspect-[16/9] overflow-hidden rounded-[28px] bg-[#f5f5f7]">
               <Image
                 src={post.coverImage.url}
                 alt={post.coverImage.alt || post.title}
@@ -400,8 +376,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
         </section>
       ) : null}
 
-      <section className="py-16 lg:py-20">
-        <div className="mx-auto max-w-3xl px-5">
+      <section className="site-white pb-24 pt-4">
+        <div className="mx-auto max-w-[720px] px-5">
           <div className="prose-portfolio prose-portfolio-lg">
             <ReactMarkdown 
               remarkPlugins={markdownRemarkPlugins}
@@ -420,23 +396,13 @@ export default async function BlogDetailPage({ params }: PageProps) {
             </ReactMarkdown>
           </div>
 
-          <Reveal className="mt-16 flex flex-col gap-5 rounded-[1.6rem] border border-line bg-ink-2/60 p-8 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-lg font-semibold text-white">Enjoyed the read?</p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Have a product idea worth building — let&apos;s talk.
-              </p>
+          <Reveal className="mt-16 border-t border-[#d2d2d7] pt-10">
+            <p className="text-[21px] font-semibold tracking-tight text-[#1d1d1f]">Thanks for reading.</p>
+            <p className="mt-1 text-[17px] text-[#6e6e73]">If your team spends its day on repetitive calls, I'd like to hear about it.</p>
+            <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-[17px]">
+              <Link href="/#talk" className="site-link">Book a call</Link>
+              <Link href="/blog" className="site-link">More writing</Link>
             </div>
-            <a
-              href="/#contact"
-              className={cn(
-                buttonVariants(),
-                "h-11 w-fit shrink-0 rounded-full bg-brand px-5 text-sm font-semibold text-[#05140b] hover:bg-brand-dark"
-              )}
-            >
-              Start a project
-              <ArrowUpRight className="size-4" />
-            </a>
           </Reveal>
         </div>
       </section>
