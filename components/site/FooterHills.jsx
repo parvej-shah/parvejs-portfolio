@@ -13,7 +13,7 @@ export default function FooterHills() {
   const ridges = useRef([]);
 
   useEffect(() => {
-    const el = box.current?.closest("footer");
+    const el = box.current?.parentElement;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;

@@ -20,7 +20,10 @@ export default async function SiteFooter() {
     <FooterGate>
       {/* Layout and art follow the footer on getminions.ai/bangla: a closing line
           and one button over the hills, then an ink bar with the links. */}
-      <footer className="relative isolate flex min-h-[max(38rem,min(36vw+17rem,100svh-4rem))] flex-col overflow-hidden bg-[#fbfaf7]">
+      <footer className="flex min-h-[max(38rem,min(36vw+17rem,100svh-4rem))] flex-col bg-[#fbfaf7]">
+        {/* The hills sit in this part, above the bar, so a taller bar on a
+            phone never hides them. */}
+        <div className="relative isolate flex min-h-[32rem] flex-1 flex-col overflow-hidden sm:min-h-[30rem]">
         <FooterHills />
         <div className="mx-auto w-full max-w-[1180px] px-5 pt-16 text-center sm:px-8 sm:pt-20">
           <p className="site-display text-[44px] sm:text-[64px]">
@@ -40,10 +43,11 @@ export default async function SiteFooter() {
             Book a call
           </a>
         </div>
+        </div>
 
         {/* The bar has its own ink background, which blends into the bottom of
             the hills, so its text keeps full contrast on every screen size. */}
-        <div className="mt-auto w-full bg-[#12242a]">
+        <div className="-mt-px w-full bg-[#12242a]">
         <div className="mx-auto w-full max-w-[1180px] px-5 pb-6 pt-2 text-[#ffffff] sm:px-8">
           <div className="flex flex-col gap-x-8 md:flex-row md:items-center">
             <Link href="/" className="site-display flex min-h-[44px] items-center text-[26px] !text-[#ffffff] md:mr-auto">
