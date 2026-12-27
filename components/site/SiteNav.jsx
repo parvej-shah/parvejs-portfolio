@@ -27,6 +27,7 @@ export default function SiteNav() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={`transition-colors hover:text-[#12242a] ${active ? "text-[#12242a]" : "text-[#12242a]/65"}`}
               >
                 {item.label}
