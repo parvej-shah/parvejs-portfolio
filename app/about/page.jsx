@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { RockinLetters } from "@/components/site/RockinValues";
+import { OpenHorizon } from "@/components/site/Art";
 import Reveal from "@/components/Reveal";
 import portrait from "@/assets/images/banner-cutout.webp";
 import Voices from "@/components/site/Voices";
@@ -66,12 +67,15 @@ export default async function AboutPage() {
 
       <section className="site-white">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 py-24 sm:py-32">
-          <Reveal>
-            <p className="site-eyebrow">Why Minions.AI exists</p>
-            <h2 className="site-display mt-4 max-w-[820px] text-[36px] sm:text-[56px]">{purpose.statement}</h2>
-            <p className="site-sub mt-6 max-w-[560px] text-[19px] sm:text-[21px]">{purpose.why}</p>
-            <p className="mt-4 max-w-[560px] text-[17px] text-[#12242a]">{purpose.ambition}</p>
-          </Reveal>
+          <div className="grid gap-12 lg:grid-cols-[1fr_340px] lg:items-end lg:gap-16">
+            <Reveal>
+              <p className="site-eyebrow">Why Minions.AI exists</p>
+              <h2 className="site-display mt-4 max-w-[820px] text-[36px] sm:text-[56px]">{purpose.statement}</h2>
+              <p className="site-sub mt-6 max-w-[560px] text-[19px] sm:text-[21px]">{purpose.why}</p>
+              <p className="mt-4 max-w-[560px] text-[17px] text-[#12242a]">{purpose.ambition}</p>
+            </Reveal>
+            <OpenHorizon className="block h-auto w-full max-w-[340px]" />
+          </div>
         </div>
       </section>
 

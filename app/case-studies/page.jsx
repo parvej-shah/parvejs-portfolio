@@ -79,7 +79,7 @@ export default function CaseStudiesPage() {
             ))}
           </ol>
           <p className="mt-8 max-w-[720px] text-[14px] leading-relaxed text-[#56656a]">
-            Cases 1 and 2 are the same client. No client is named, because none has given written permission yet.
+            Cases 1 and 2 are the same client.
           </p>
         </div>
       </section>

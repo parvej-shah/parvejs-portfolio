@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "./Panel";
-import { CallWave } from "./Art";
+import { CallWave, SpreadingLights } from "./Art";
 import { aboutShort, goal, hero, minions, proof, workPanels } from "@/lib/site/content";
 import portrait from "@/assets/images/banner-cutout.webp";
 
@@ -185,6 +185,7 @@ export function Goal() {
             <em>more time</em> by 2036.
           </p>
         </Reveal>
+        <SpreadingLights className="mt-12 block h-[110px] w-full sm:mt-16 sm:h-[170px]" />
       </div>
     </section>
   );

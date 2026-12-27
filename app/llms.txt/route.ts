@@ -1,5 +1,5 @@
 import { getPublishedProjects, getPublishedPosts, getSection } from "@/lib/data/public";
-import { caseStudies, caseStudyDefinitions } from "@/lib/site/caseStudies";
+import { caseStudies } from "@/lib/site/caseStudies";
 import { faq, goal, person, values } from "@/lib/site/content";
 import { NextResponse } from "next/server";
 
@@ -38,7 +38,7 @@ ${values.map((v) => `- ${v.name}: ${v.text}`).join("\n")}
 
 ## Minions.AI case studies
 
-Each case study carries a label: production, pilot, our own use, demo, or in testing. Cases 1 and 2 are the same client. No client is named.
+Each case study carries a label: production, pilot, our own use, demo, or in testing. Cases 1 and 2 are the same client. "Qualified" means the AI set that label; it is not a confirmed order or sale.
 
 ${caseStudies
   .map(
@@ -50,9 +50,6 @@ ${caseStudies
 - Result: ${c.headline.value} ${c.headline.text}. Period: ${c.period}. Source: ${c.source}`
   )
   .join("\n\n")}
-
-### How the figures are counted
-${caseStudyDefinitions.map((d) => `- ${d.term}: ${d.text}`).join("\n")}
 
 ## Questions and answers
 ${faq.map((item) => `### ${item.q}\n${item.a}`).join("\n\n")}

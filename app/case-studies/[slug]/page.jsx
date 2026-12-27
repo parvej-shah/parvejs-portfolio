@@ -2,11 +2,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import CaseStudyLabel from "@/components/site/CaseStudyLabel";
-import { NarrowingLines } from "@/components/site/Art";
+import { BookedSlot, CallingOut, HandOver, NarrowingLines, ThreePaths, VoiceOnPage } from "@/components/site/Art";
 
-// One simple picture per case study, added as Parvej approves the style.
-const caseArt = { "feed-dealer-lead-qualification": NarrowingLines };
-import { caseStudies, caseStudyDefinitions, getCaseStudy } from "@/lib/site/caseStudies";
+// One simple picture per case study, one idea each. Only case 1 follows its
+// real figures; demo and testing pictures show what the agent does, not results.
+const caseArt = {
+  "feed-dealer-lead-qualification": NarrowingLines,
+  "feed-dealer-sales-follow-up": HandOver,
+  "priya-web-agent": VoiceOnPage,
+  "receptionist-booking-demo": BookedSlot,
+  "toy-shop-invitations-demo": CallingOut,
+  "scout-travel-partners": ThreePaths,
+};
+import { caseStudies, getCaseStudy } from "@/lib/site/caseStudies";
 
 const siteUrl = "https://parvejshah.com";
 
@@ -154,28 +162,7 @@ export default async function CaseStudyPage({ params }) {
         </div>
       </section>
 
-      {c.showDefinitions ? (
-        <section className="site-gray">
-          <div className="mx-auto max-w-[1180px] px-5 py-16 sm:px-8 sm:py-20">
-            <h2 className="site-display text-[28px] sm:text-[34px]">How we count</h2>
-            <dl className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {caseStudyDefinitions.map((d) => (
-                <div key={d.term}>
-                  <dt className="text-[15px] font-semibold text-[#12242a]">{d.term}</dt>
-                  <dd className="mt-1 text-[15px] leading-relaxed text-[#56656a]">{d.text}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-8 max-w-[760px] text-[14px] leading-relaxed text-[#56656a]">
-              Counts include calls to numbers on the client's lists only. Test lists, our own test number and any number
-              called 8 or more times are left out. Orders and sales are not included, because they need the client's own
-              records.
-            </p>
-          </div>
-        </section>
-      ) : null}
-
-      <section className={c.showDefinitions ? "site-white" : "site-gray"}>
+      <section className="site-gray">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-end justify-between gap-8 px-5 py-20 sm:px-8">
           <div>
             <p className="site-eyebrow">Next case study</p>
