@@ -6,9 +6,9 @@ export const runtime = "edge";
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
-    const title = searchParams.get("title") || "Parvej Shah — founder of Minions.AI";
+    const title = searchParams.get("title") || "Parvej Shah — Founder at Minions.AI";
     const category = searchParams.get("category") || "Case Studies & Architecture";
-    const author = searchParams.get("author") || "Parvej Shah · founder of Minions.AI · Dhaka";
+    const author = searchParams.get("author") || "Parvej Shah · Founder at Minions.AI · Dhaka";
 
     return new ImageResponse(
       (

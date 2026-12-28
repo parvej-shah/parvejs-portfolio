@@ -537,7 +537,7 @@ async function seedPosts() {
 
 const sectionContent: Record<SectionKey, unknown> = {
   hero: {
-    eyebrow: "Founder of Minions.AI",
+    eyebrow: "Founder at Minions.AI",
     headlineLines: ["AI Automation and", "Web Products", "Built Around Your Business."],
     description:
       "Work directly with Parvej to automate customer workflows, launch a product, or improve an existing platform — from planning through launch, built to hold up in production.",
@@ -549,7 +549,7 @@ const sectionContent: Record<SectionKey, unknown> = {
       { value: "<24h", label: "response time" },
     ],
     portraitImage: "/assets/images/banner-cutout.webp",
-    portraitAlt: "Parvej Shah — founder of Minions.AI",
+    portraitAlt: "Parvej Shah — Founder at Minions.AI",
     experienceBadge: { value: "12+", label: "projects shipped" },
   },
   services: {
@@ -751,12 +751,12 @@ const sectionContent: Record<SectionKey, unknown> = {
     ctaLabel: "Start a Project",
     ctaHref: "/#contact",
     copyrightName: "Parvej Shah",
-    copyrightRole: "Founder of Minions.AI",
+    copyrightRole: "Founder at Minions.AI",
   },
   seo: {
-    title: "Parvej Shah, founder of Minions.AI | AI voice agents",
+    title: "Parvej Shah — Founder at Minions.AI | Building AI voice agents to give businesses more time, better opportunities and the freedom to grow",
     description:
-      "Parvej Shah is the founder of Minions.AI, which builds AI voice agents (Retell AI + custom pipelines) that give businesses more time to be human. Dhaka, Bangladesh.",
+      "Parvej Shah — Founder at Minions.AI | Building AI voice agents to give businesses more time, better opportunities and the freedom to grow. Dhaka, Bangladesh.",
     ogImage: "/og.jpg",
     siteUrl: "https://parvejshah.com",
   },
