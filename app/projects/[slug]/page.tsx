@@ -17,7 +17,7 @@ const defaultSiteUrl = "https://parvejshah.com";
 
 const projectMetaTitleMap: Record<string, string> = {
   "genmorphics-ai": "GenMorphics AI Case Study: Workforce Management Platform | Parvej Shah",
-  "cprbd-du": "CPRBD DU Case Study: Certification & Tuition Platform | Parvej Shah",
+  "cprbd-du": "CPRBD, University of Dhaka — Case Study: Certification & Tuition Platform | Parvej Shah",
   "mathpro-academy": "MathPro Academy Case Study: EdTech Platform with KaTeX | Parvej Shah",
   "sellervai": "SellerVai Case Study: Conversational Commerce Platform | Parvej Shah",
   "codervai-cp": "Codervai CP Case Study: Competitive Programming Platform | Parvej Shah",
@@ -110,7 +110,7 @@ const projectKeywordsMap: Record<string, string[]> = {
     "intent qualification scoring",
   ],
   "cprbd-du": [
-    "CPRBD DU",
+    "CPRBD, University of Dhaka",
     "University of Dhaka certificate verification",
     "structured certificate ID",
     "SSLCommerz multi-installment",

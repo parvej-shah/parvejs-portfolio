@@ -190,3 +190,59 @@ export function Goal() {
     </section>
   );
 }
+
+// Who Minions.AI is for, from the published case studies only: one production
+// distribution case, plus reception/booking and invitation demos (labelled).
+export function UseCases() {
+  const cases = [
+    {
+      title: "Distribution teams",
+      text: "Long dealer lists to qualify and follow up in Bangla, without your team phoning one by one.",
+      href: "/case-studies/feed-dealer-lead-qualification",
+      label: "Production case study",
+    },
+    {
+      title: "Reception and booking",
+      text: "Calls answered and appointments booked, including after hours.",
+      href: "/case-studies/receptionist-booking-demo",
+      label: "Demo",
+    },
+    {
+      title: "Invitations and reminders",
+      text: "Event invitations and follow-ups handled by voice, at list scale.",
+      href: "/case-studies/toy-shop-invitations-demo",
+      label: "Demo",
+    },
+  ];
+  return (
+    <section className="site-white" id="use-cases">
+      <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
+        <Reveal>
+          <p className="site-eyebrow">Who it is for</p>
+          <h2 className="site-display mt-4 text-[44px] sm:text-[64px]">
+            Teams whose day is <em>phone calls.</em>
+          </h2>
+        </Reveal>
+        <div className="mt-14 grid gap-10 md:grid-cols-3">
+          {cases.map((item, i) => (
+            <Reveal key={item.title} delay={i * 60}>
+              <h3 className="site-display text-[28px]">{item.title}</h3>
+              <p className="mt-3 text-[17px] leading-relaxed text-[#2f3d41]">{item.text}</p>
+              <Link href={item.href} className="site-link mt-4 inline-block text-[16px]">
+                {item.label}
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="mt-16 border-t border-[#ddd6cb] pt-10">
+          <h3 className="site-display text-[28px]">How a pilot starts</h3>
+          <ol className="mt-5 grid gap-6 text-[17px] leading-relaxed text-[#2f3d41] md:grid-cols-3">
+            <li><strong>1. Book a 15-minute call.</strong> Tell me about the calls your team makes every day.</li>
+            <li><strong>2. We map one call flow.</strong> The words, the questions and what a good outcome looks like.</li>
+            <li><strong>3. Pilot on real calls.</strong> You see recordings, transcripts and results before deciding more.</li>
+          </ol>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

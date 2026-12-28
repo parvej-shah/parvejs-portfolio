@@ -8,7 +8,7 @@ import { getReadingStats } from "@/lib/markdown";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Writing | Parvej Shah",
+  title: "Writing — voice AI and building Minions.AI | Parvej Shah",
   description:
     "Notes from building Minions.AI: voice AI, the systems behind it, and lessons from shipping real products.",
   alternates: { canonical: "/blog" },

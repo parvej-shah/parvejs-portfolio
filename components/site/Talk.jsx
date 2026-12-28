@@ -101,7 +101,7 @@ export default function Talk({ tone = "white" }) {
 
 function MessageForm() {
   const recaptchaRef = useRef(null);
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", company: "", phone: "", callVolume: "", message: "" });
   const [token, setToken] = useState("");
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState({ type: "", message: "" });
@@ -157,13 +157,13 @@ function MessageForm() {
         {
           name: form.name,
           email: form.email,
-          message: `[From the website]\n\n${form.message}`,
+          message: `[From the website]\nCompany: ${form.company || "-"}\nPhone/WhatsApp: ${form.phone || "-"}\nCalls per day: ${form.callVolume || "-"}\n\n${form.message}`,
           time: new Date().toLocaleString(),
         },
         "8LIpWTqX7mHlzgWsK"
       );
       setStatus({ type: "success", message: "Thanks. Your message is on its way, and I'll reply soon." });
-      setForm({ name: "", email: "", message: "" });
+      setForm({ name: "", email: "", company: "", phone: "", callVolume: "", message: "" });
     } catch {
       setStatus({ type: "error", message: `The message didn't send. Please try again, or email ${person.email}.` });
     }
@@ -189,6 +189,20 @@ function MessageForm() {
           className={field}
         />
       </label>
+      <label className="block">
+        <span className="mb-1.5 block text-[13px] font-medium text-[#56656a]">Company (optional)</span>
+        <input name="company" autoComplete="organization" value={form.company} onChange={onChange} disabled={loading} className={field} />
+      </label>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label className="block">
+          <span className="mb-1.5 block text-[13px] font-medium text-[#56656a]">Phone / WhatsApp (optional)</span>
+          <input name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={onChange} disabled={loading} className={field} />
+        </label>
+        <label className="block">
+          <span className="mb-1.5 block text-[13px] font-medium text-[#56656a]">Calls per day (optional)</span>
+          <input name="callVolume" inputMode="numeric" placeholder="e.g. 100" value={form.callVolume} onChange={onChange} disabled={loading} className={field} />
+        </label>
+      </div>
       <label className="block flex-1">
         <span className="mb-1.5 block text-[13px] font-medium text-[#56656a]">Message</span>
         <textarea
@@ -217,6 +231,7 @@ function MessageForm() {
         ) : null}
       </div>
 
+      <p className="text-[14px] text-[#56656a]">Your details are only used to reply to this message.</p>
       <button type="submit" disabled={loading} className="site-btn w-full disabled:opacity-60">
         {loading ? "Sending…" : "Send message"}
       </button>

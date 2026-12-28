@@ -22,7 +22,7 @@ export function RockinLetters({ values }) {
               aria-hidden="true"
               className="site-display block text-[72px] !leading-[0.85] text-[var(--site-accent)] lg:text-[128px]"
             >
-              {value.initial.toUpperCase()}
+              {value.initial}
             </span>
             <div className="lg:mt-8">
               <ValueArt name={value.name} className="h-12 w-12 text-[var(--site-accent)] lg:h-16 lg:w-16" />

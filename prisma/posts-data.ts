@@ -596,7 +596,7 @@ Coordinators post donor info directly into a Telegram group. The bot detects don
 Parvej Shah
 B+
 IIT 23-24
-01516538054
+01XXX-XXXXXX
 25-08-25
 Hasanur Rahman
 AEH Hall
