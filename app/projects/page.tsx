@@ -5,7 +5,7 @@ import Reveal from "@/components/Reveal";
 import { getPublishedProjects } from "@/lib/data/public";
 import { workPanels } from "@/lib/site/content";
 
-const projectsTitle = "Work | Parvej Shah";
+const projectsTitle = "Work — shipped products by Parvej Shah, founder of Minions.AI";
 const projectsDescription =
   "Products Parvej Shah built for education, commerce, research and workforce clients, before and alongside Minions.AI.";
 

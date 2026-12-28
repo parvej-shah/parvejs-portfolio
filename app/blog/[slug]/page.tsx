@@ -101,7 +101,7 @@ const postKeywordsMap: Record<string, string[]> = {
     "Meta Graph API Messenger WhatsApp",
   ],
   "high-speed-edge-verification-institutional-credentials": [
-    "CPRBD DU",
+    "CPRBD, University of Dhaka",
     "academic credential verification",
     "University of Dhaka certificate",
     "structured certificate ID",

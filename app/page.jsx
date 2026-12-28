@@ -1,4 +1,4 @@
-import { Goal, Hero, MinionsBand, Work } from "../components/site/HomeSections";
+import { Goal, Hero, MinionsBand, UseCases, Work } from "../components/site/HomeSections";
 import Voices from "../components/site/Voices";
 import Writing from "../components/site/Writing";
 import Talk from "../components/site/Talk";
@@ -21,10 +21,11 @@ export default async function Home() {
     <main id="main">
       <Hero />
       <MinionsBand />
+      <UseCases />
       <Work projects={projects} />
       <Voices items={testimonialsSection?.items ?? []} compact />
-      <Writing posts={latestPosts} tone="white" />
       <Goal />
+      <Writing posts={latestPosts} tone="white" />
       <Talk tone="gray" />
     </main>
   );
