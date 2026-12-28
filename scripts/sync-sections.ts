@@ -219,8 +219,8 @@ const sectionContent: Record<SectionKey, unknown> = {
     copyrightRole: "Founder of Minions.AI",
   },
   seo: {
-    title: "Parvej Shah, founder of Minions.AI | Bangla AI voice agents",
-    description: "Parvej Shah is the founder of Minions.AI, which builds Bangla AI voice agents that give businesses more time to be human. Dhaka, Bangladesh.",
+    title: "Parvej Shah, founder of Minions.AI | AI voice agents",
+    description: "Parvej Shah is the founder of Minions.AI, which builds AI voice agents (Retell AI + custom pipelines) that give businesses more time to be human. Dhaka, Bangladesh.",
     ogImage: "/og.jpg",
     siteUrl: "https://parvejshah.com",
   },

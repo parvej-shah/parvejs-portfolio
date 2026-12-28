@@ -30,7 +30,7 @@ ${resolvedContent}
 
 ---
 
-*Parvej Shah is the founder of Minions.AI in Dhaka, Bangladesh — Bangla AI voice agents that give businesses more time to be human. Case studies and writing at [parvejshah.com](${siteUrl}).*
+*Parvej Shah is the founder of Minions.AI in Dhaka, Bangladesh — AI voice agents (Retell AI + custom pipelines) that give businesses more time to be human. Case studies and writing at [parvejshah.com](${siteUrl}).*
 `;
 
       const response = await fetch("https://dev.to/api/articles", {
@@ -76,7 +76,7 @@ ${resolvedContent}
 
 ---
 
-*Parvej Shah is the founder of Minions.AI in Dhaka, Bangladesh — Bangla AI voice agents that give businesses more time to be human. Case studies and writing at [parvejshah.com](${siteUrl}).*
+*Parvej Shah is the founder of Minions.AI in Dhaka, Bangladesh — AI voice agents (Retell AI + custom pipelines) that give businesses more time to be human. Case studies and writing at [parvejshah.com](${siteUrl}).*
 `;
 
       const mutation = `
