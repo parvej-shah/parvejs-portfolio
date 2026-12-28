@@ -20,21 +20,30 @@ export async function GET() {
 
   const content = `# Parvej Shah
 
-> Parvej Shah is the founder of Minions.AI, a company in Dhaka, Bangladesh that builds AI voice agents that make and answer phone calls in Bangla. He believes AI should give businesses more time to be human.
+> Parvej Shah — Founder at Minions.AI | Building AI voice agents to give businesses more time, better opportunities and the freedom to grow. Based in Dhaka, Bangladesh. He believes AI should give businesses more time to be human.
 
 - Name: Parvej Shah (also written Parvej Shah Labib)
 - Role: ${person.role}
 - Location: ${person.location}
 - Company website: https://www.getminions.ai
 - Personal website: ${siteUrl}
-- LinkedIn: https://www.linkedin.com/in/parvej-shah
+- LinkedIn: https://www.linkedin.com/in/parvejshah/
 - GitHub: https://github.com/parvej-shah
+- DEV: https://dev.to/parvejshah
+- Medium: https://parvejshah.medium.com/
+- Product Hunt: https://www.producthunt.com/@parvejshah
+- Hashnode: https://hashnode.com/@parvejshah
+- Peerlist: https://peerlist.io/parvejshah
+- Brand facts (JSON): ${siteUrl}/brand-facts.json
 - Email: ${person.email}
 
 ${goal}
 
 ## Values (ROCKIN)
 ${values.map((v) => `- ${v.name}: ${v.text}`).join("\n")}
+
+## Keywords and entities
+Parvej Shah, Minions.AI, AI voice agent, voice AI Bangladesh, AI receptionist, dealer lead qualification, missed call recovery, Retell AI developer, Dubai real estate AI, speed-to-lead, Priya (Minions.AI voice agent).
 
 ## Minions.AI case studies
 
