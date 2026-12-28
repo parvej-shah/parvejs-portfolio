@@ -707,8 +707,8 @@ const sectionContent: Record<SectionKey, unknown> = {
       {
         icon: "Mail",
         label: "Direct Email",
-        value: "parvejshahlabib007@gmail.com",
-        href: "mailto:parvejshahlabib007@gmail.com",
+        value: "hello@getminions.ai",
+        href: "mailto:hello@getminions.ai",
       },
       { icon: "Clock", label: "Response Time", value: "Within 24 hours", href: null },
       { icon: "MapPin", label: "Location", value: "Worldwide · Remote", href: null },
@@ -744,7 +744,7 @@ const sectionContent: Record<SectionKey, unknown> = {
   footer: {
     tagline:
       "Production AI systems and high-performance web products, built with precision, speed, and code made to last.",
-    email: "parvejshahlabib007@gmail.com",
+    email: "hello@getminions.ai",
     location: "Worldwide · Remote",
     newsletterHeading: "Let's stay in touch",
     newsletterDescription: "Got an idea worth building? One message starts it — I reply within 24 hours.",
