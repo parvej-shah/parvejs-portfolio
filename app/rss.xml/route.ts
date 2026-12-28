@@ -37,7 +37,7 @@ export async function GET() {
       <guid isPermaLink="true">${postUrl}</guid>
       <description>${escapeXml(post.excerpt)}</description>
       <pubDate>${pubDate}</pubDate>
-      <author>parvejshahlabib007@gmail.com (Parvej Shah)</author>
+      <author>hello@getminions.ai (Parvej Shah)</author>
       ${post.coverImage ? `<enclosure url="${post.coverImage.url.startsWith("http") ? post.coverImage.url : `${siteUrl}${post.coverImage.url}`}" length="0" type="image/png" />` : ""}
     </item>`;
     })
