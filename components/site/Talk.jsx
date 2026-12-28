@@ -15,37 +15,85 @@ export default function Talk({ tone = "white" }) {
   // The iframe is shown straight away. The old page hid it until onLoad, which
   // can fire before hydration and left the calendar stuck on "Loading".
   const calEmbedUrl = `${calUrl}?embed=true&theme=light&layout=month_view`;
+  const [mode, setMode] = useState("call");
+  // The form (and its spam check) mounts the first time it is chosen, then stays
+  // mounted so a half-written message survives switching back and forth.
+  const [formSeen, setFormSeen] = useState(false);
+
+  const choose = (next) => {
+    setMode(next);
+    if (next === "message") setFormSeen(true);
+  };
+
+  const tabs = [
+    { id: "call", label: "Book a call" },
+    { id: "message", label: "Send a message" },
+  ];
 
   return (
     <section className={tone === "gray" ? "site-gray" : "site-white"} id="talk">
       <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
-        <Reveal className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <Reveal className="mx-auto max-w-[640px] text-center">
           <h2 className="site-display text-[56px] sm:text-[88px]">{talk.heading}</h2>
-          <a href={`mailto:${person.email}`} className="site-link text-[16px] lg:justify-self-end">
-            {person.email}
-          </a>
+          <p className="mt-4 text-[19px] text-[#56656a] sm:text-[21px]">{talk.sub}</p>
+
+          <div
+            role="tablist"
+            aria-label="How would you like to reach me?"
+            className="mx-auto mt-10 grid w-full max-w-[400px] grid-cols-2 rounded-full border border-[#ddd6cb] bg-[#fbfaf7] p-1"
+          >
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                id={`talk-tab-${tab.id}`}
+                aria-selected={mode === tab.id}
+                aria-controls={`talk-panel-${tab.id}`}
+                onClick={() => choose(tab.id)}
+                className={`min-h-[44px] rounded-full px-4 text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-accent)] ${
+                  mode === tab.id ? "bg-[#12242a] text-[#fbfaf7]" : "text-[#56656a] hover:text-[#12242a]"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
         </Reveal>
 
-        {/* The calendar gets the full width, so Cal.com shows the month and the
-            free times side by side without scrolling inside the box. */}
-        <div className="mt-14 grid gap-4">
-          <Reveal className="site-tile overflow-hidden">
-            <div className="px-5 pt-6 sm:px-8 sm:pt-8">
-              <h3 className="site-display text-[30px]">Book a 15-minute call</h3>
-              
-            </div>
+        <div className="mt-10 sm:mt-12">
+          <div
+            role="tabpanel"
+            id="talk-panel-call"
+            aria-labelledby="talk-tab-call"
+            hidden={mode !== "call"}
+            className="site-tile mx-auto max-w-[1000px] overflow-hidden"
+          >
             <iframe
               src={calEmbedUrl}
               title="Book a 15-minute call with Parvej Shah"
-              className="mt-4 block h-[1080px] w-full border-0 md:h-[700px]"
+              className="block h-[1080px] w-full border-0 md:h-[680px]"
               loading="lazy"
               allow="camera; microphone; autoplay; clipboard-write"
             />
-          </Reveal>
-          <Reveal delay={80} className="site-tile min-w-0 p-5 sm:p-8 lg:max-w-[720px]">
-            <MessageForm />
-          </Reveal>
+          </div>
+          <div
+            role="tabpanel"
+            id="talk-panel-message"
+            aria-labelledby="talk-tab-message"
+            hidden={mode !== "message"}
+            className="site-tile mx-auto min-w-0 max-w-[560px] p-5 sm:p-10"
+          >
+            {formSeen ? <MessageForm /> : null}
+          </div>
         </div>
+
+        <p className="mt-8 text-center text-[15px] text-[#56656a]">
+          Or email{" "}
+          <a href={`mailto:${person.email}`} className="site-link">
+            {person.email}
+          </a>
+        </p>
       </div>
     </section>
   );
@@ -124,11 +172,7 @@ function MessageForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} className="flex h-full flex-col gap-4" noValidate>
-      <div>
-        <h3 className="site-display text-[30px]">Send a message</h3>
-      </div>
-
+    <form onSubmit={onSubmit} className="flex h-full flex-col gap-5" noValidate>
       <label className="block">
         <span className="mb-1.5 block text-[13px] font-medium text-[#56656a]">Name</span>
         <input name="name" autoComplete="name" value={form.name} onChange={onChange} disabled={loading} className={field} />
@@ -150,6 +194,7 @@ function MessageForm() {
         <textarea
           name="message"
           rows={5}
+          placeholder="A sentence or two about the calls your team makes."
           value={form.message}
           onChange={onChange}
           disabled={loading}
