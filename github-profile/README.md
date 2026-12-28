@@ -1,7 +1,7 @@
 # Parvej Shah
 
-**Founder of Minions.AI** · Dhaka, Bangladesh  
-AI voice agents (Retell AI + custom pipelines) that give businesses more time to be human.
+**Founder at Minions.AI | Building AI voice agents to give businesses more time, better opportunities and the freedom to grow**  
+Dhaka, Bangladesh.
 
 📍 Dhaka, Bangladesh · hello@getminions.ai  
 🌐 [parvejshah.com](https://parvejshah.com) · 📝 [dev.to/parvejshah](https://dev.to/parvejshah) · 💼 [LinkedIn](https://www.linkedin.com/in/parvej-shah) · 🐦 [X](https://twitter.com/parvejshah)

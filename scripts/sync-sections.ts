@@ -8,7 +8,7 @@ const prisma = new PrismaClient({ adapter });
 
 const sectionContent: Record<SectionKey, unknown> = {
   hero: {
-    eyebrow: "Founder of Minions.AI",
+    eyebrow: "Founder at Minions.AI",
     headlineLines: [
       "AI Automation and",
       "Web Products",
@@ -23,7 +23,7 @@ const sectionContent: Record<SectionKey, unknown> = {
       { label: "response time", value: "<24h" },
     ],
     portraitImage: "/assets/images/banner-cutout.webp",
-    portraitAlt: "Parvej Shah — founder of Minions.AI",
+    portraitAlt: "Parvej Shah — Founder at Minions.AI",
     experienceBadge: { label: "projects shipped", value: "12+" },
   },
   services: {
@@ -216,11 +216,11 @@ const sectionContent: Record<SectionKey, unknown> = {
     ctaLabel: "Start a Project",
     ctaHref: "/#contact",
     copyrightName: "Parvej Shah",
-    copyrightRole: "Founder of Minions.AI",
+    copyrightRole: "Founder at Minions.AI",
   },
   seo: {
-    title: "Parvej Shah, founder of Minions.AI | AI voice agents",
-    description: "Parvej Shah is the founder of Minions.AI, which builds AI voice agents (Retell AI + custom pipelines) that give businesses more time to be human. Dhaka, Bangladesh.",
+    title: "Parvej Shah — Founder at Minions.AI | Building AI voice agents to give businesses more time, better opportunities and the freedom to grow",
+    description: "Parvej Shah — Founder at Minions.AI | Building AI voice agents to give businesses more time, better opportunities and the freedom to grow. Dhaka, Bangladesh.",
     ogImage: "/og.jpg",
     siteUrl: "https://parvejshah.com",
   },
