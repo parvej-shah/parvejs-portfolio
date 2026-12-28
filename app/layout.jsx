@@ -18,9 +18,9 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["nor
 const isProduction = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
 
 const defaultSeo = {
-  title: "Parvej Shah, founder of Minions.AI | Bangla AI voice agents",
+  title: "Parvej Shah, Founder at Minions.AI | AI voice agents",
   description:
-    "Parvej Shah is the founder of Minions.AI, which builds AI voice agents that make and answer calls in Bangla. Case studies, work and writing from Dhaka, Bangladesh.",
+    "Founder at Minions.AI | Building AI voice agents to give businesses more time, better opportunities and the freedom to grow. In production, a Minions.AI agent AI-qualified 1,132 dealers for one distributor, Oct-Dec 2026 (client unnamed). Case studies, work and writing from Dhaka, Bangladesh.",
   ogImage: "/og.jpg",
   siteUrl: "https://parvejshah.com",
 };
@@ -35,6 +35,7 @@ export async function generateMetadata() {
     metadataBase: new URL(seo.siteUrl),
     title: { default: seo.title, template: "%s" },
     description: seo.description,
+    keywords: ["Parvej Shah", "Minions.AI", "AI voice agent", "voice AI Bangladesh", "AI receptionist", "dealer lead qualification", "missed call recovery", "Retell AI developer", "Dubai real estate AI"],
     authors: [{ name: "Parvej Shah Labib" }],
     robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
     alternates: { canonical: "/" },
@@ -67,7 +68,8 @@ export default async function RootLayout({ children }) {
     alternateName: ["Parvej Shah Labib", "Parvej Shah Shah Labib"],
     url: seo.siteUrl,
     image: new URL("/og.jpg", seo.siteUrl).toString(),
-    jobTitle: "Founder, Minions.AI",
+    jobTitle: "Founder at Minions.AI",
+    description: "Founder at Minions.AI | Building AI voice agents to give businesses more time, better opportunities and the freedom to grow.",
     worksFor: {
       "@type": "Organization",
       name: "Minions.AI",
@@ -77,31 +79,29 @@ export default async function RootLayout({ children }) {
       "@type": "Place",
       name: "Dhaka, Bangladesh",
     },
-    email: "parvejshahlabib007@gmail.com",
+    email: "hello@getminions.ai",
     knowsAbout: [
       "AI voice agents",
-      "Bangla voice AI",
-      "Outbound lead qualification calls",
+      "Retell AI",
+      "Voice AI pipelines",
+      "Dealer lead qualification",
+      "Missed-call recovery",
+      "Real estate speed-to-lead",
+      "AI receptionist",
       "Conversational AI for sales",
-      "Telephony and real-time speech",
-      "Software engineering",
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
     ],
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "Institute of Information Technology, University of Dhaka",
     },
     sameAs: [
+      "https://www.linkedin.com/in/parvejshah/",
       "https://github.com/parvej-shah",
-      "https://www.linkedin.com/in/parvej-shah",
       "https://dev.to/parvejshah",
-      "https://hashnode.com/@parvej-shah",
-      "https://parvejshah.hashnode.dev",
-      "https://medium.com/@parvejshah",
-      "https://peerlist.io/parvejshah",
+      "https://parvejshah.medium.com/",
       "https://www.producthunt.com/@parvejshah",
+      "https://hashnode.com/@parvejshah",
+      "https://peerlist.io/parvejshah",
     ],
   };
 
@@ -122,7 +122,9 @@ export default async function RootLayout({ children }) {
     "@type": "Organization",
     name: "Minions.AI",
     url: "https://www.getminions.ai",
-    description: "AI voice agents that answer and make calls in Bangla, for businesses in Bangladesh and abroad.",
+    description: "Founder at Minions.AI | Building AI voice agents to give businesses more time, better opportunities and the freedom to grow.",
+    email: "hello@getminions.ai",
+    sameAs: ["https://www.linkedin.com/company/getminionsai/", "https://www.getminions.ai"],
     founder: { "@type": "Person", name: "Parvej Shah", url: seo.siteUrl },
     areaServed: ["Bangladesh", "United Arab Emirates"],
   };

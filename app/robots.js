@@ -11,12 +11,12 @@ export default async function robots() {
     return { rules: { userAgent: "*", disallow: "/" } };
   }
 
+  const aiCrawlers = ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot", "Applebot"];
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: ["/admin", "/api/", "/login"],
-    },
+    rules: [
+      { userAgent: "*", allow: "/", disallow: ["/admin", "/api/", "/login"] },
+      ...aiCrawlers.map((userAgent) => ({ userAgent, allow: "/", disallow: ["/admin", "/api/", "/login"] })),
+    ],
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }
