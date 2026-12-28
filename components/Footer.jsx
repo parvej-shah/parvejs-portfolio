@@ -20,7 +20,7 @@ const defaultFooter = {
   ctaLabel: "Start a Project",
   ctaHref: "/#contact",
   copyrightName: "Parvej Shah",
-  copyrightRole: "Software Engineer & AI Systems Developer",
+  copyrightRole: "Founder of Minions.AI",
 };
 
 export default async function Footer() {

@@ -30,7 +30,7 @@ ${resolvedContent}
 
 ---
 
-*Parvej Shah is a Lead Full-Stack Web Developer & Platform Architect based in Dhaka, Bangladesh. Explore full architecture case studies and production code at [parvejshah.com](${siteUrl}).*
+*Parvej Shah is the founder of Minions.AI in Dhaka, Bangladesh — Bangla AI voice agents that give businesses more time to be human. Case studies and writing at [parvejshah.com](${siteUrl}).*
 `;
 
       const response = await fetch("https://dev.to/api/articles", {
@@ -76,7 +76,7 @@ ${resolvedContent}
 
 ---
 
-*Parvej Shah is a Lead Full-Stack Web Developer & Platform Architect based in Dhaka, Bangladesh. Explore full architecture case studies and production code at [parvejshah.com](${siteUrl}).*
+*Parvej Shah is the founder of Minions.AI in Dhaka, Bangladesh — Bangla AI voice agents that give businesses more time to be human. Case studies and writing at [parvejshah.com](${siteUrl}).*
 `;
 
       const mutation = `
