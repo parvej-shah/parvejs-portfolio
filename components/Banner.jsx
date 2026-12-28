@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { resolveSectionImage } from "@/lib/section-rendering";
 
 const defaultHero = {
-  eyebrow: "Software Engineer & AI Systems Developer",
+  eyebrow: "Founder of Minions.AI",
   headlineLines: ["AI Automation and", "Web Products", "Built Around Your Business."],
   description:
     "You have the idea. What you don't have is someone you trust to actually ship it. Work directly with Parvej to automate the workflows eating your team's time — planned, built, and shipped to hold up in production.",
@@ -24,7 +24,7 @@ const defaultHero = {
     { value: "<24h", label: "response time" },
   ],
   portraitImage: "/assets/images/banner-cutout.webp",
-  portraitAlt: "Parvej Shah — Software Engineer & AI Systems Developer",
+  portraitAlt: "Parvej Shah — founder of Minions.AI",
   experienceBadge: { value: "12+", label: "projects shipped" },
 };
 

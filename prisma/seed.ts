@@ -70,7 +70,7 @@ Booking itself does real CRM work inside one n8n workflow: check for slot confli
       slug: "minions-content-engine",
       title: "Minions.AI Content Engine",
       summary:
-        "Automated content pipeline for trade-contractor marketing: a 4-stage Qwen (DashScope) workflow drafts, edits, and reformats blog and social copy, gated by a claims-checking step before anything publishes. The gate blocks any unsourced claim outright — including a hardcoded rule against fabricating customer results, since there are no paying clients yet to attribute them to.",
+        "Automated content pipeline for trade-contractor marketing: a 4-stage Qwen (DashScope) workflow drafts, edits, and reformats blog and social copy, gated by a claims-checking step before anything publishes. The gate blocks any unsourced claim outright — including a hardcoded rule against fabricating customer results, since customer results must be sourced and approved before they are attributed.",
       status: "PUBLISHED" as const,
       featured: true,
       client: "Minions.AI",
@@ -87,14 +87,14 @@ Booking itself does real CRM work inside one n8n workflow: check for slot confli
       keyFeatures: [
         "4-stage Qwen pipeline sized per task: Strategist (qwen3.7-max, flagship reasoning for angle/positioning) → Writer (qwen-plus, long-form draft) → Editor (qwen3.7-flash, tightens prose + extracts/classifies claims) → Variants (qwen-flash, reformats for LinkedIn/Facebook)",
         "A claims gate classifies every extracted claim (STATISTIC/FACT/MARKET_CLAIM/PRODUCT_CLAIM/OPINION/CUSTOMER_RESULT) and checks it for a source URL before anything can publish",
-        "Hardcoded rule: any CUSTOMER_RESULT claim is blocked outright, since the business has zero paying clients as of writing and any such claim would be fabricated by definition",
+        "Hardcoded rule: any CUSTOMER_RESULT claim is blocked outright, since any customer-result claim without a verified source and client approval would be fabricated by definition",
         "Enforcement runs in two places, not just at draft time: inline during generation (blocks immediate auto-publish) and again in a review-publisher workflow that catches anything a human approves later in the Cockpit",
         "Self-serve multi-tenant onboarding: a 4-step wizard (company snapshot → LinkedIn voice connect → 3-question brand interview → review & launch) backed by a 16-model Prisma schema (Client, ClientChannel, ToneExample, Subscription, UsageEvent, etc.) with full per-tenant data isolation, tested end-to-end with a real second tenant",
         "Real LinkedIn voice import on connect: pulls a tenant's actual recent post text via the LinkedIn API (OAuth token from Supabase Vault) into a ToneExample table used to calibrate the Writer stage's voice — with a graceful single-exemplar fallback if the read scope isn't granted",
         "Every generated hero image is uploaded to Cloudflare R2 before its URL is stored anywhere permanent — the image-gen provider's signed URLs expire in ~24h and are never persisted directly",
       ],
       problem: `Trade contractors need a steady stream of local SEO content to rank, but have neither the staff to write it nor a reliable way to keep an automated writer from confidently publishing claims nobody can back up — the actual risk with unattended content generation isn't bad prose, it's a system that states a customer result or a statistic that was never true.`,
-      approach: `A scheduled harvester proposes content ideas twice a week from RSS and brand context. A webhook-triggered pipeline then runs each one through four Qwen model calls, each sized to the task rather than running a flagship model for everything — a flagship model only for the high-leverage strategy pass, progressively cheaper models for drafting, editing, and social reformatting. The Editor stage also extracts and classifies every factual claim in the draft. Before anything can publish, a claims gate checks each claim for a source: any claim it can't verify is blocked, and any claim that reports a customer result is blocked unconditionally, since the business doesn't have paying clients yet to attribute results to. The gate is enforced twice — once inline during generation, and again in a separate workflow that polls for anything a human approves later in the review dashboard — so a claim can't slip through either path.
+      approach: `A scheduled harvester proposes content ideas twice a week from RSS and brand context. A webhook-triggered pipeline then runs each one through four Qwen model calls, each sized to the task rather than running a flagship model for everything — a flagship model only for the high-leverage strategy pass, progressively cheaper models for drafting, editing, and social reformatting. The Editor stage also extracts and classifies every factual claim in the draft. Before anything can publish, a claims gate checks each claim for a source: any claim it can't verify is blocked, and any claim that reports a customer result is blocked unconditionally, since customer results are only attributed with a verified source and client approval. The gate is enforced twice — once inline during generation, and again in a separate workflow that polls for anything a human approves later in the review dashboard — so a claim can't slip through either path.
 
 A new tenant onboards through a 4-step self-serve wizard: a company snapshot (URL + name, auto-inferred), a one-click LinkedIn OAuth connect that pulls real recent post text into a voice sample, a 3-question brand interview that runs one LLM call to draft brand directives, and a review-and-launch step that provisions the tenant's channels and fires the first content harvest in the background. Underneath it, the tenancy model is real: a 16-model Prisma schema (Client, ClientChannel, ToneExample, Subscription, UsageEvent, and others) with full per-tenant data isolation, tested end-to-end with a real second tenant.`,
       solution: `A Qwen-powered content pipeline drafts, edits, and formats trade-specific marketing copy end to end, gated by a claims-checking step before anything publishes live to the blog or Facebook Page. Content that fails the gate — unsourced claims, or the customer-result claims the business can't yet make — stays behind human review in the Minions Cockpit dashboard rather than shipping automatically. It's the one part of the system built specifically to stop the AI from overstating what's actually been achieved.`,
@@ -537,7 +537,7 @@ async function seedPosts() {
 
 const sectionContent: Record<SectionKey, unknown> = {
   hero: {
-    eyebrow: "Software Engineer & AI Systems Developer",
+    eyebrow: "Founder of Minions.AI",
     headlineLines: ["AI Automation and", "Web Products", "Built Around Your Business."],
     description:
       "Work directly with Parvej to automate customer workflows, launch a product, or improve an existing platform — from planning through launch, built to hold up in production.",
@@ -549,7 +549,7 @@ const sectionContent: Record<SectionKey, unknown> = {
       { value: "<24h", label: "response time" },
     ],
     portraitImage: "/assets/images/banner-cutout.webp",
-    portraitAlt: "Parvej Shah — Software Engineer & AI Systems Developer",
+    portraitAlt: "Parvej Shah — founder of Minions.AI",
     experienceBadge: { value: "12+", label: "projects shipped" },
   },
   services: {
@@ -751,12 +751,12 @@ const sectionContent: Record<SectionKey, unknown> = {
     ctaLabel: "Start a Project",
     ctaHref: "/#contact",
     copyrightName: "Parvej Shah",
-    copyrightRole: "Software Engineer & AI Systems Developer",
+    copyrightRole: "Founder of Minions.AI",
   },
   seo: {
-    title: "Parvej Shah — Software Engineer & AI Systems Developer",
+    title: "Parvej Shah, founder of Minions.AI | Bangla AI voice agents",
     description:
-      "Software Engineer & AI Systems Developer. I build production AI voice pipelines, reliable payment webhook infrastructure, and full-stack systems.",
+      "Parvej Shah is the founder of Minions.AI, which builds Bangla AI voice agents that give businesses more time to be human. Dhaka, Bangladesh.",
     ogImage: "/og.jpg",
     siteUrl: "https://parvejshah.com",
   },

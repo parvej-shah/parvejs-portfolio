@@ -1,9 +1,9 @@
 # Parvej Shah
 
-**Software Engineer & AI Systems Developer** · Worldwide · Remote  
-Building production AI systems, real-time infrastructure, and full-stack platforms.
+**Founder of Minions.AI** · Dhaka, Bangladesh  
+Bangla AI voice agents that give businesses more time to be human.
 
-📍 Worldwide · Remote · CoderVai  
+📍 Dhaka, Bangladesh · hello@getminions.ai  
 🌐 [parvejshah.com](https://parvejshah.com) · 📝 [dev.to/parvejshah](https://dev.to/parvejshah) · 💼 [LinkedIn](https://www.linkedin.com/in/parvej-shah) · 🐦 [X](https://twitter.com/parvejshah)
 
 ---
@@ -17,7 +17,7 @@ Building production AI systems, real-time infrastructure, and full-stack platfor
 | **[SellerVai](https://parvejshah.com/projects/sellervai)** | High-Concurrency Webhooks | Node.js · BullMQ · Redis · WhatsApp/Messenger APIs | Stateless webhook ingestion (<15ms 200 OK) with SHA-256 Redis deduplication absorbing 15× flash-sale spikes |
 | **[MathPro Academy](https://parvejshah.com/projects/mathpro-academy)** | EdTech Infrastructure | Next.js RSC · KaTeX SSR · PostgreSQL · Prisma · bKash & Nagad APIs | Server-side KaTeX (0 kB client math parser) + idempotent payment webhooks for 4,000+ students |
 | **[Badhan Blood Network](https://parvejshah.com/projects/badhan-blood-network)** | Offline-First PWA | Next.js · IndexedDB · Workbox · Prisma ORM | Sub-10ms local donor search across 590+ emergency donations — works with no internet connection |
-| **[CPRBD DU](https://parvejshah.com/projects/cprbd-du)** | Credential Verification | Next.js App Router · PostgreSQL · HMAC-SHA256 | Timing-safe HMAC credential engine + bulk QR generation for University of Dhaka |
+| **[CPRBD, University of Dhaka](https://parvejshah.com/projects/cprbd-du)** | Credential Verification | Next.js App Router · PostgreSQL · HMAC-SHA256 | Timing-safe HMAC credential engine + bulk QR generation for University of Dhaka |
 
 ---
 

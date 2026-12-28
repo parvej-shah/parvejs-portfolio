@@ -265,7 +265,7 @@ Average call duration on the pest-control agent dropped from an internal ~3m40s 
     slug: "deterministic-multi-agent-systems-production",
     title: "AI Content Pipeline Safety: The Claims Gate That Stops Fabricated Customer Results",
     excerpt:
-      "A 4-stage Qwen pipeline generates every post for Minions.AI, and one safety mechanism does the real work: a gate that blocks any AI-generated claim it can't source — including a hard rule against fabricating customer results, because there aren't paying clients to attribute them to yet.",
+      "A 4-stage Qwen pipeline generates every post for Minions.AI, and one safety mechanism does the real work: a gate that blocks any AI-generated claim it can't source — including a hard rule against fabricating customer results, because customer results are only attributed with a verified source and client approval.",
     coverImage: {
       url: "https://pub-13629069dfd74891bffc487ab4e135f5.r2.dev/blog/multi-agent-state-machines.png",
       alt: "AI Content Pipeline Safety and Claims Gate Cover",
@@ -291,7 +291,7 @@ This runs as an n8n workflow, not a hand-rolled orchestrator: a scheduled harves
 
 The Editor stage doesn't just tighten prose — it extracts every factual claim in the draft and classifies it: \`STATISTIC\`, \`FACT\`, \`MARKET_CLAIM\`, \`PRODUCT_CLAIM\`, \`OPINION\`, or \`CUSTOMER_RESULT\`. Each claim then needs a source URL to pass.
 
-One rule is hardcoded, not a judgment call: **any claim classified \`CUSTOMER_RESULT\` is blocked outright.** Not "flagged for review" — blocked. The reasoning is stated plainly in the pipeline's own documentation: the business has zero paying clients as of this writing, so any claim about a customer result would be fabricated by definition. There's no result to attribute yet, so the gate doesn't let the pipeline invent one.
+One rule is hardcoded, not a judgment call: **any claim classified \`CUSTOMER_RESULT\` is blocked outright.** Not "flagged for review" — blocked. The reasoning is stated plainly in the pipeline's own documentation: a customer-result claim without a verified source and client approval would be fabricated by definition, so the gate doesn't let the pipeline invent one — even now that a production agent has AI-qualified 1,132 dealers for a distributor (Oct–Dec 2026).
 
 Unsourced statistics, facts, and market claims are blocked too, unless they carry a real source URL. Opinion claims pass without a source — they're not verifiable by nature and aren't gate-relevant.
 
