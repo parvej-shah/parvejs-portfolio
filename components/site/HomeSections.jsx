@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Reveal } from "./Panel";
 import { CallWave, SpreadingLights } from "./Art";
 import { aboutShort, goal, hero, minions, proof, workPanels } from "@/lib/site/content";
-import portrait from "@/assets/images/banner-cutout.webp";
+import portrait from "@/assets/images/parvej-hero-cutout.svg";
 
 // "AI should give businesses more time to be human." with the last word set
 // in italic teal, so the belief line carries the accent, not a button.
@@ -38,15 +38,13 @@ export function Hero() {
           </div>
         </div>
         <figure className="hero-rise relative mx-auto w-full max-w-[420px] lg:max-w-none" style={{ "--rise-delay": "200ms" }}>
-          <div className="relative overflow-hidden rounded-t-[200px] bg-[#e9e1d4]">
-            <Image
-              src={portrait}
-              alt="Parvej Shah"
-              priority
-              sizes="(max-width: 1024px) 420px, 440px"
-              className="block h-auto w-full pt-10"
-            />
-          </div>
+          <Image
+            src={portrait}
+            alt="Parvej Shah"
+            priority
+            sizes="(max-width: 1024px) 420px, 440px"
+            className="block h-auto w-full"
+          />
         </figure>
       </div>
     </section>
