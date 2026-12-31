@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "./Panel";
 import { CallWave, SpreadingLights } from "./Art";
-import { aboutShort, goal, hero, minions, proof, workPanels } from "@/lib/site/content";
+import { aboutShort, answerBlock, goal, hero, minions, proof, workPanels } from "@/lib/site/content";
 import portrait from "@/assets/images/parvej-hero-cutout.svg";
 
 // "AI should give businesses more time to be human." with the last word set
@@ -239,6 +239,26 @@ export function UseCases() {
             <li><strong>2. We map one call flow.</strong> The words, the questions and what a good outcome looks like.</li>
             <li><strong>3. Pilot on real calls.</strong> You see recordings, transcripts and results before deciding more.</li>
           </ol>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+// Question-shaped heading with a direct answer, for search/answer engines
+// and for a visitor who only reads one paragraph.
+export function AnswerBlock() {
+  return (
+    <section className="site-white" id="what-minions-ai-does">
+      <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 sm:py-24">
+        <Reveal>
+          <h2 className="site-display max-w-[900px] text-[36px] sm:text-[52px]">{answerBlock.question}</h2>
+          <p className="mt-6 max-w-[760px] text-[17px] leading-relaxed text-[#56656a] sm:text-[19px]">
+            {answerBlock.answer}
+          </p>
+          <Link href={proof.caseStudy} className="site-link mt-6 inline-block text-[16px]">
+            Read the production case study
+          </Link>
         </Reveal>
       </div>
     </section>

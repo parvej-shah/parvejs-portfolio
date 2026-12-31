@@ -20,22 +20,22 @@ const isProduction = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "prod
 const defaultSeo = {
   title: "Parvej Shah, Founder at Minions.AI | AI voice agents",
   description:
-    "Founder at Minions.AI | Building AI voice agents to give businesses more time, better opportunities and the freedom to grow. In production, a Minions.AI agent AI-qualified 1,132 dealers for one distributor, Oct-Dec 2026 (client unnamed). Case studies, work and writing from Dhaka, Bangladesh.",
+    "Founder at Minions.AI, building AI voice agents that give businesses more time. In production, one agent AI-qualified 1,132 dealers, Oct-Dec 2026.",
   ogImage: "/og.jpg",
   siteUrl: "https://parvejshah.com",
 };
 
 export async function generateMetadata() {
   const seoSection = await getSection("seo");
-  // Title and description follow the LinkedIn positioning in code until the
-  // CMS "seo" section is updated; siteUrl and ogImage still come from the CMS.
-  const seo = { ...defaultSeo, ...seoSection, title: defaultSeo.title, description: defaultSeo.description };
+  // Title, description and ogImage follow the LinkedIn positioning in code
+  // until the CMS "seo" section is updated. ogImage stays on this domain
+  // (/og.jpg) rather than the CMS bucket URL, so shares never depend on it.
+  const seo = { ...defaultSeo, ...seoSection, title: defaultSeo.title, description: defaultSeo.description, ogImage: defaultSeo.ogImage };
 
   return {
     metadataBase: new URL(seo.siteUrl),
     title: { default: seo.title, template: "%s" },
     description: seo.description,
-    keywords: ["Parvej Shah", "Minions.AI", "AI voice agent", "voice AI Bangladesh", "AI receptionist", "dealer lead qualification", "missed call recovery", "Retell AI developer", "Dubai real estate AI"],
     authors: [{ name: "Parvej Shah Labib" }],
     robots: isProduction ? { index: true, follow: true } : { index: false, follow: false },
     alternates: { canonical: "/" },
@@ -65,7 +65,7 @@ export default async function RootLayout({ children }) {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Parvej Shah",
-    alternateName: ["Parvej Shah Labib", "Parvej Shah Shah Labib"],
+    alternateName: "Parvej Shah Labib",
     url: seo.siteUrl,
     image: new URL("/og.jpg", seo.siteUrl).toString(),
     jobTitle: "Founder at Minions.AI",
@@ -102,6 +102,7 @@ export default async function RootLayout({ children }) {
       "https://www.producthunt.com/@parvejshah",
       "https://hashnode.com/@parvejshah",
       "https://peerlist.io/parvejshah",
+      "https://www.youtube.com/@parvejshahlabib",
     ],
   };
 

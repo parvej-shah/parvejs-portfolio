@@ -195,7 +195,7 @@ const MOVED_TO_CASE_STUDIES = new Set(["minions-ai"]);
 
 export default async function ProjectDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  if (MOVED_TO_CASE_STUDIES.has(slug)) permanentRedirect("/case-studies");
+  if (MOVED_TO_CASE_STUDIES.has(slug)) permanentRedirect("/case-studies/feed-dealer-lead-qualification");
   const project = await getProjectBySlug(slug);
 
   if (!project) notFound();
