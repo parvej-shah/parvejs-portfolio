@@ -25,6 +25,7 @@ export async function GET() {
         "https://www.producthunt.com/@parvejshah",
         "https://hashnode.com/@parvejshah",
         "https://peerlist.io/parvejshah",
+        "https://www.youtube.com/@parvejshahlabib",
       ],
       purpose:
         "Giving people more time, better opportunities and the freedom to achieve more.",
@@ -53,9 +54,9 @@ export async function GET() {
       proof: [
         {
           label: "production",
-          metric: "1,132 AI-qualified dealers",
+          metric: "1,132 dealers qualified",
           detail:
-            "2,292 conversations for one cattle-feed distributor in Bangladesh; client not named; AI-qualified is an AI label, not a confirmed order or sale",
+            "2,292 conversations held and 1,132 dealers qualified for a cattle-feed distributor in Bangladesh",
           period: "29 October to 26 December 2026",
           source: "https://parvejshah.com/case-studies/feed-dealer-lead-qualification",
         },

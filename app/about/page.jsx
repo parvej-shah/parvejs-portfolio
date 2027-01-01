@@ -6,11 +6,11 @@ import Reveal from "@/components/Reveal";
 import portrait from "@/assets/images/banner-cutout.webp";
 import Voices from "@/components/site/Voices";
 import { getSection } from "@/lib/data/public";
-import { aboutFull, faq, person, purpose, values } from "@/lib/site/content";
+import { aboutFull, bio100, faq, person, purpose, values } from "@/lib/site/content";
 
 const title = "About Parvej Shah, founder of Minions.AI";
 const description =
-  "Parvej Shah is the founder of Minions.AI in Dhaka, Bangladesh. He believes AI should give businesses more time to be human, and builds Bangla AI voice agents to do it.";
+  "Founder at Minions.AI | Building AI voice agents to give businesses more time, better opportunities and the freedom to grow. Based in Dhaka, Bangladesh.";
 
 export const metadata = {
   title,
@@ -32,9 +32,42 @@ export default async function AboutPage() {
     })),
   };
 
+  const aboutJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: title,
+    url: "https://parvejshah.com/about",
+    description: bio100,
+    mainEntity: {
+      "@type": "Person",
+      name: "Parvej Shah",
+      alternateName: "Parvej Shah Labib",
+      description: bio100,
+      jobTitle: "Founder at Minions.AI",
+      url: "https://parvejshah.com",
+      email: person.email,
+      worksFor: { "@type": "Organization", name: "Minions.AI", url: "https://www.getminions.ai" },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Institute of Information Technology, University of Dhaka",
+      },
+      sameAs: [
+        "https://www.linkedin.com/in/parvejshah/",
+        "https://github.com/parvej-shah",
+        "https://dev.to/parvejshah",
+        "https://parvejshah.medium.com/",
+        "https://www.producthunt.com/@parvejshah",
+        "https://hashnode.com/@parvejshah",
+        "https://peerlist.io/parvejshah",
+        "https://www.youtube.com/@parvejshahlabib",
+      ],
+    },
+  };
+
   return (
     <main id="main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }} />
       <section className="site-white">
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 pb-20 pt-20 sm:pb-28 sm:pt-28">
           <div className="grid items-end gap-12 md:grid-cols-[1.2fr_0.8fr]">
@@ -52,6 +85,15 @@ export default async function AboutPage() {
               </div>
             </Reveal>
           </div>
+        </div>
+      </section>
+
+      <section className="site-white">
+        <div className="mx-auto max-w-[720px] px-5 pb-4 sm:pb-8">
+          <Reveal>
+            <h2 className="site-display text-[32px] sm:text-[40px]">Who is Parvej Shah?</h2>
+            <p className="mt-5 text-[19px] leading-relaxed text-[#2f3d41]">{bio100}</p>
+          </Reveal>
         </div>
       </section>
 
@@ -103,7 +145,7 @@ export default async function AboutPage() {
               <Link href="/case-studies" className="site-link">Read the case studies</Link>
               <Link href="/projects" className="site-link">See the work</Link>
               <Link href="/#talk" className="site-link">Book a call</Link>
-              <a href="https://www.linkedin.com/in/parvej-shah" target="_blank" rel="noopener noreferrer" className="site-link">
+              <a href="https://www.linkedin.com/in/parvejshah/" target="_blank" rel="noopener noreferrer" className="site-link">
                 LinkedIn
               </a>
             </div>
