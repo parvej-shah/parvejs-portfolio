@@ -80,8 +80,8 @@ export default async function AboutPage() {
               <p className="site-sub mt-6 max-w-[560px] text-[19px] sm:text-[21px]">{person.linkedinHeadline}</p>
             </Reveal>
             <Reveal delay={80} className="mx-auto w-full max-w-[320px]">
-              <div className="overflow-hidden rounded-t-[160px] bg-[#e9e1d4] pt-8">
-                <Image src={portrait} alt="Parvej Shah" sizes="320px" className="h-auto w-full" placeholder="blur" priority />
+              <div className="pt-8">
+                <Image src={portrait} alt="Parvej Shah" sizes="320px" className="h-auto w-full" priority />
               </div>
             </Reveal>
           </div>
