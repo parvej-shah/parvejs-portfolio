@@ -14,7 +14,7 @@ const caseArt = {
   "toy-shop-invitations-demo": CallingOut,
   "scout-travel-partners": ThreePaths,
 };
-import { caseStudies, getCaseStudy } from "@/lib/site/caseStudies";
+import { caseStudies, caseStudyDefinitions, getCaseStudy } from "@/lib/site/caseStudies";
 
 const siteUrl = "https://parvejshah.com";
 
@@ -68,10 +68,25 @@ export default async function CaseStudyPage({ params }) {
     ],
   };
 
+  const faqJsonLd = c.longform
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: c.longform.faq.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      }
+    : null;
+
   return (
     <main id="main">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      {faqJsonLd ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      ) : null}
 
       <section className="site-white">
         <div className="mx-auto max-w-[1180px] px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24">
@@ -161,6 +176,67 @@ export default async function CaseStudyPage({ params }) {
           </Reveal>
         </div>
       </section>
+
+      {c.longform ? (
+        <section className="site-white">
+          <div className="mx-auto max-w-[720px] px-5 py-20 sm:px-8 sm:py-28">
+            <Reveal>
+              <h2 className="site-display text-[34px] sm:text-[44px]">{c.longform.answerQuestion}</h2>
+              <p className="site-prose mt-5">{c.longform.answer}</p>
+            </Reveal>
+            {c.figures.length ? (
+              <Reveal>
+                <table className="mt-12 w-full border-collapse text-left text-[16px]">
+                  <caption className="pb-3 text-left text-[15px] text-[#56656a]">
+                    Published figures, {c.period}. Source: {c.source}
+                  </caption>
+                  <thead>
+                    <tr className="border-b border-[#12242a]">
+                      <th scope="col" className="py-3 pr-4 font-semibold">Measure</th>
+                      <th scope="col" className="py-3 font-semibold">Result</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {c.figures.map((f) => (
+                      <tr key={f.label} className="border-b border-[#ddd6cb]">
+                        <th scope="row" className="py-3 pr-4 font-normal text-[#2f3d41]">{f.label}</th>
+                        <td className="py-3 font-semibold">{f.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <dl className="mt-8 space-y-3 text-[16px] leading-relaxed text-[#2f3d41]">
+                  {caseStudyDefinitions.map((d) => (
+                    <div key={d.term}>
+                      <dt className="inline font-semibold">{d.term}: </dt>
+                      <dd className="inline">{d.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Reveal>
+            ) : null}
+            {c.longform.sections.map((section) => (
+              <Reveal key={section.heading}>
+                <h2 className="site-display mt-14 text-[30px] sm:text-[38px]">{section.heading}</h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="site-prose mt-5">{paragraph}</p>
+                ))}
+              </Reveal>
+            ))}
+            <Reveal>
+              <h2 className="site-display mt-14 text-[30px] sm:text-[38px]">Questions about this case study</h2>
+              <dl className="mt-6 border-t border-[#ddd6cb]">
+                {c.longform.faq.map((item) => (
+                  <div key={item.q} className="border-b border-[#ddd6cb] py-6">
+                    <dt className="site-display text-[22px] sm:text-[26px]">{item.q}</dt>
+                    <dd className="mt-2 text-[17px] leading-relaxed text-[#2f3d41]">{item.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
 
       <section className="site-gray">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-end justify-between gap-8 px-5 py-20 sm:px-8">

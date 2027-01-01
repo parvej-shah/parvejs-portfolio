@@ -81,6 +81,18 @@ export default function CaseStudiesPage() {
           <p className="mt-8 max-w-[720px] text-[14px] leading-relaxed text-[#56656a]">
             Cases 1 and 2 are the same client.
           </p>
+          <div className="mt-16 max-w-[720px]">
+            <h2 className="site-display text-[30px] sm:text-[38px]">
+              Which Minions.AI voice agents run in production?
+            </h2>
+            <p className="mt-5 text-[17px] leading-relaxed text-[#2f3d41]">
+              One agent runs in production: a lead-qualification agent for a cattle-feed distributor in
+              Bangladesh, which held 2,292 conversations and qualified 1,132 dealers between 29 October
+              and 26 December 2026. A second agent for the same client is a pilot, one agent is live on
+              Minions.AI&apos;s own website, and the rest are demos or in testing. Each case study carries
+              its label, period and source.
+            </p>
+          </div>
         </div>
       </section>
     </main>

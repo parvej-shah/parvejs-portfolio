@@ -34,6 +34,8 @@ export async function GET() {
 - Product Hunt: https://www.producthunt.com/@parvejshah
 - Hashnode: https://hashnode.com/@parvejshah
 - Peerlist: https://peerlist.io/parvejshah
+- YouTube: https://www.youtube.com/@parvejshahlabib
+- Full text for AI assistants: ${siteUrl}/llms-full.txt
 - Brand facts (JSON): ${siteUrl}/brand-facts.json
 - Email: ${person.email}
 
@@ -47,7 +49,7 @@ Parvej Shah, Minions.AI, AI voice agent, voice AI Bangladesh, AI receptionist, d
 
 ## Minions.AI case studies
 
-Each case study carries a label: production, pilot, our own use, demo, or in testing. Cases 1 and 2 are the same client. "Qualified" means the AI set that label; it is not a confirmed order or sale.
+Each case study carries a label: production, pilot, our own use, demo, or in testing. Cases 1 and 2 are the same client.
 
 ${caseStudies
   .map(
